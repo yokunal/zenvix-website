@@ -2,95 +2,167 @@
 
 import React from "react";
 import Link from "next/link";
-import { Bot } from "lucide-react";
+import { Bot, Phone, Mail } from "lucide-react";
+
+// Pixel-perfect SVG brand icons matching Lucide 24x24 stroke style
+function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
+function LinkedinIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  );
+}
+
+function FacebookIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  );
+}
 
 export function Footer() {
   return (
-    <footer className="bg-[#080808] border-t border-[#2A2A28] pt-16 pb-12 px-4">
-      <div className="max-w-7xl mx-auto space-y-12">
+    <footer className="bg-[#0A0A0F] border-t border-white/[0.08] pt-16 pb-12 px-4 text-[#8E8AA0]">
+      <div className="max-w-6xl mx-auto space-y-12">
         
-        {/* Top Columns */}
+        {/* Top Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           
-          {/* Col 1: Brand & Operational Status */}
+          {/* Column 1: Brand & Tagline + Contact Info */}
           <div className="lg:col-span-2 space-y-4">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-[#181818] border border-[#2A2A28]">
-                <Bot className="w-5 h-5 text-[#DFFF00]" />
+            <Link href="/" className="flex items-center gap-2.5 group">
+              <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#12121A] border border-white/[0.12] group-hover:border-[#C6FF3D] transition-colors">
+                <Bot className="w-4 h-4 text-[#F2F2F5] group-hover:text-[#C6FF3D] transition-colors" />
               </div>
-              <div className="flex flex-col">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-extrabold text-lg text-white">ZENVIX</span>
-                  <span className="text-xs px-2 py-0.5 rounded-full bg-[#DFFF00]/10 border border-[#DFFF00]/30 text-[#DFFF00] font-mono">
-                    AUTOMATION
-                  </span>
-                </div>
-                <span className="text-[10px] text-[#A3A3A0] font-mono tracking-wider">
-                  ENTERPRISE AGENTIC PLATFORM
+              <div className="flex items-center gap-1.5">
+                <span className="font-extrabold text-base tracking-tight text-[#F2F2F5]">
+                  ZENVIX
                 </span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C6FF3D]" />
               </div>
             </Link>
 
-            <p className="text-xs text-[#A3A3A0] max-w-sm leading-relaxed">
-              Engineering autonomous AI agents, omnichannel lead qualification systems, and real-time CRM automation pipelines for modern B2B enterprises.
+            <p className="text-xs text-[#8E8AA0] max-w-sm leading-relaxed">
+              Autonomous AI systems for businesses that never sleep. We deploy 24/7 voice agents, WhatsApp intake, and automated lead capture.
             </p>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#DFFF00]/10 border border-[#DFFF00]/30 text-[#DFFF00] text-xs font-mono">
-              <span className="w-2 h-2 rounded-full bg-[#DFFF00] animate-ping" />
-              <span>All Systems Operational ● 99.99% SLA Uptime</span>
+            {/* Direct Contact Info */}
+            <div className="space-y-2 pt-2">
+              <div className="flex items-center gap-2.5 text-xs">
+                <Phone className="w-3.5 h-3.5 text-[#C6FF3D] shrink-0" />
+                <span className="font-mono">
+                  <a href="tel:8509352128" className="hover:text-[#F2F2F5] transition-colors">
+                    8509352128
+                  </a>
+                  <span className="mx-2 text-[#625E75]">/</span>
+                  <a href="tel:8906467958" className="hover:text-[#F2F2F5] transition-colors">
+                    8906467958
+                  </a>
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2.5 text-xs">
+                <Mail className="w-3.5 h-3.5 text-[#C6FF3D] shrink-0" />
+                <a 
+                  href="mailto:zenvixautomation@gmail.com" 
+                  className="hover:text-[#F2F2F5] transition-colors font-mono"
+                >
+                  zenvixautomation@gmail.com
+                </a>
+              </div>
+            </div>
+
+            {/* Social Icons */}
+            <div className="flex items-center gap-3 pt-2">
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-lg bg-[#12121A] border border-white/[0.08] text-[#8E8AA0] flex items-center justify-center hover:text-[#C6FF3D] hover:border-[#C6FF3D]/40 transition-colors"
+                aria-label="Instagram"
+              >
+                <InstagramIcon className="w-4 h-4" />
+              </a>
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-lg bg-[#12121A] border border-white/[0.08] text-[#8E8AA0] flex items-center justify-center hover:text-[#C6FF3D] hover:border-[#C6FF3D]/40 transition-colors"
+                aria-label="LinkedIn"
+              >
+                <LinkedinIcon className="w-4 h-4" />
+              </a>
+              <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-lg bg-[#12121A] border border-white/[0.08] text-[#8E8AA0] flex items-center justify-center hover:text-[#C6FF3D] hover:border-[#C6FF3D]/40 transition-colors"
+                aria-label="Facebook"
+              >
+                <FacebookIcon className="w-4 h-4" />
+              </a>
             </div>
           </div>
 
-          {/* Col 2: Solutions */}
+          {/* Column 2: Solutions Navigation Links */}
           <div className="space-y-3">
-            <h4 className="text-xs font-mono uppercase text-white font-bold tracking-wider">
-              AI Solutions
+            <h4 className="text-xs font-mono uppercase text-[#F2F2F5] font-bold tracking-wider">
+              Solutions
             </h4>
-            <ul className="space-y-2 text-xs text-[#A3A3A0]">
-              <li><Link href="/solutions" className="hover:text-[#DFFF00] transition-colors">Omnichannel AI Agents</Link></li>
-              <li><Link href="/solutions" className="hover:text-[#DFFF00] transition-colors">Lead Qualification & CRM Sync</Link></li>
-              <li><Link href="/solutions" className="hover:text-[#DFFF00] transition-colors">Smart Calendar Dispatch</Link></li>
-              <li><Link href="/solutions" className="hover:text-[#DFFF00] transition-colors">Document OCR Extraction</Link></li>
-              <li><Link href="/solutions" className="hover:text-[#DFFF00] transition-colors">AI Telephony Voice Agents</Link></li>
+            <ul className="space-y-2 text-xs">
+              <li><Link href="#solutions" className="hover:text-[#F2F2F5] transition-colors">24/7 Phone Answering</Link></li>
+              <li><Link href="#solutions" className="hover:text-[#F2F2F5] transition-colors">WhatsApp Sales Inbox</Link></li>
+              <li><Link href="#solutions" className="hover:text-[#F2F2F5] transition-colors">Automated Lead Pre-Screening</Link></li>
+              <li><Link href="#solutions" className="hover:text-[#F2F2F5] transition-colors">Zero-Touch CRM Sync</Link></li>
             </ul>
           </div>
 
-          {/* Col 3: Target Industries */}
+          {/* Column 3: Navigation Links Repeated */}
           <div className="space-y-3">
-            <h4 className="text-xs font-mono uppercase text-white font-bold tracking-wider">
-              Target Industries
+            <h4 className="text-xs font-mono uppercase text-[#F2F2F5] font-bold tracking-wider">
+              Navigation
             </h4>
-            <ul className="space-y-2 text-xs text-[#A3A3A0]">
-              <li><Link href="/industries" className="hover:text-[#DFFF00] transition-colors">Healthcare & Clinics</Link></li>
-              <li><Link href="/industries" className="hover:text-[#DFFF00] transition-colors">Legal & Law Firms</Link></li>
-              <li><Link href="/industries" className="hover:text-[#DFFF00] transition-colors">Real Estate & Property</Link></li>
-              <li><Link href="/industries" className="hover:text-[#DFFF00] transition-colors">Education & Academies</Link></li>
-              <li><Link href="/industries" className="hover:text-[#DFFF00] transition-colors">E-Commerce & Brands</Link></li>
+            <ul className="space-y-2 text-xs">
+              <li><Link href="/#solutions" className="hover:text-[#F2F2F5] transition-colors">Solutions</Link></li>
+              <li><Link href="/about" className="hover:text-[#F2F2F5] transition-colors">About Us</Link></li>
+              <li><Link href="/contact" className="hover:text-[#F2F2F5] transition-colors">Contact</Link></li>
+              <li><Link href="/contact#audit" className="hover:text-[#C6FF3D] transition-colors font-medium">Book Solution Audit</Link></li>
             </ul>
           </div>
 
-          {/* Col 4: Platform & Architecture */}
+          {/* Column 4: Data Privacy */}
           <div className="space-y-3">
-            <h4 className="text-xs font-mono uppercase text-white font-bold tracking-wider">
-              Company & Specs
+            <h4 className="text-xs font-mono uppercase text-[#F2F2F5] font-bold tracking-wider">
+              Data Privacy
             </h4>
-            <ul className="space-y-2 text-xs text-[#A3A3A0]">
-              <li><Link href="/demo" className="hover:text-[#DFFF00] transition-colors">Interactive Live Sandbox</Link></li>
-              <li><Link href="/about" className="hover:text-[#DFFF00] transition-colors">Enterprise Architecture</Link></li>
-              <li><Link href="/about" className="hover:text-[#DFFF00] transition-colors">SOC 2 & HIPAA Security</Link></li>
-              <li><Link href="/contact" className="hover:text-[#DFFF00] transition-colors">Schedule AI Architecture Call</Link></li>
+            <ul className="space-y-2 text-xs text-[#625E75]">
+              <li>End-to-End Encryption</li>
+              <li>Access-Controlled Logs</li>
+              <li>Zero Model Retraining</li>
+              <li>Tenant Data Isolation</li>
             </ul>
           </div>
 
         </div>
 
         {/* Bottom Line */}
-        <div className="pt-8 border-t border-[#2A2A28] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#A3A3A0]">
-          <p>© {new Date().getFullYear()} ZENVIX AUTOMATION. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <span>HIPAA Compliant</span>
-            <span>SOC 2 Ready</span>
-            <span>AES-256 Encrypted</span>
+        <div className="pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#625E75]">
+          <p>© 2026 Zenvix. All rights reserved.</p>
+          <div className="flex items-center gap-4">
+            <span>Built for Modern B2B Operations</span>
           </div>
         </div>
 

@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Zenvix Automation | Enterprise AI Automation Agents & Workflows",
-  description: "Deploy autonomous AI agents across WhatsApp, Web, Voice, and SMS for enterprise lead qualification, appointment booking, and CRM automation.",
+  title: "Zenvix | 24/7 AI Voice & Lead Automation Systems",
+  description: "Zenvix deploys 24/7 voice agents, WhatsApp/SMS automation, and lead-capture systems for businesses that lose revenue from missed calls and slow follow-up.",
 };
 
 export default function RootLayout({
@@ -25,9 +22,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} h-full antialiased dark`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <head />
+      <body className="min-h-full flex flex-col font-sans bg-[#0A0A0F] text-[#F2F2F5]">
+        {children}
+      </body>
     </html>
   );
 }

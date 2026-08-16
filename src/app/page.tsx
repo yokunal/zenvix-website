@@ -1,56 +1,48 @@
 "use client";
 
 import React from "react";
-import { Navbar } from "@/components/Navbar";
+import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
-import { TrustSection } from "@/components/TrustSection";
-import { ProblemSection } from "@/components/ProblemSection";
-import { BentoSolutions } from "@/components/BentoSolutions";
-import { IndustryConfigurator } from "@/components/IndustryConfigurator";
-import { LiveDemoSimulator } from "@/components/LiveDemoSimulator";
 import { SocialProofSection } from "@/components/SocialProofSection";
-import { LiveDashboardSim } from "@/components/LiveDashboardSim";
-import { BusinessImpactROI } from "@/components/BusinessImpactROI";
-import { CTASection } from "@/components/CTASection";
+import { ProblemSection } from "@/components/ProblemSection";
+import { SolutionsSection } from "@/components/SolutionsSection";
+import { ProcessSection } from "@/components/ProcessSection";
+import { PricingSection } from "@/components/PricingSection";
+import { TrustStrip } from "@/components/TrustStrip";
+import { ClosingCTA } from "@/components/ClosingCTA";
 import { Footer } from "@/components/Footer";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-[#090A08] text-[#F5F5F0] selection:bg-[#DFFF00] selection:text-[#090A08]">
-      {/* 01. Header Navigation */}
-      <Navbar />
+    <main className="min-h-screen bg-[#0A0A0F] text-[#F2F2F5] selection:bg-[#C6FF3D] selection:text-[#0A0A0F]">
+      {/* 1. Sticky Navigation (Glass header, high contrast, 44px+ touch targets) */}
+      <Nav />
 
-      {/* 02. Hero Section */}
+      {/* 2. Hero Section (Complete self-contained pitch above the fold with proof & CTA) */}
       <Hero />
 
-      {/* 03. Trust & Compliance Badges */}
-      <TrustSection />
-
-      {/* 04. Problem & Before vs After Comparison */}
-      <ProblemSection />
-
-      {/* 05. AI Business Solutions */}
-      <BentoSolutions />
-
-      {/* 06. Interactive Sandbox ("How It Works") */}
-      <LiveDemoSimulator />
-
-      {/* 07. Industry Solutions */}
-      <IndustryConfigurator />
-
-      {/* 08. Social Proof & Case Studies */}
+      {/* 3. Social Proof & Measured Impact (Proof placed at point of doubt) */}
       <SocialProofSection />
 
-      {/* 09. Operational Performance & Telemetry Proof */}
-      <LiveDashboardSim />
+      {/* 4. Problem Section — Where Businesses Lose Revenue & The Fix */}
+      <ProblemSection />
 
-      {/* 10. Business Impact ROI Calculator */}
-      <BusinessImpactROI />
+      {/* 5. Solutions Section — Packaged Turnkey Solution Modules */}
+      <SolutionsSection />
 
-      {/* 11. Final CTA */}
-      <CTASection />
+      {/* 6. Process & Timeline — The 5-Step Customer Journey (7–14 Day Deploy) */}
+      <ProcessSection />
 
-      {/* 12. Footer */}
+      {/* 7. Pricing & Packages — Transparent Scope with Point-of-Doubt Guarantees */}
+      <PricingSection />
+
+      {/* 8. Trust & Security Strip — Privacy-First Data Architecture */}
+      <TrustStrip />
+
+      {/* 9. High-Contrast Closing CTA */}
+      <ClosingCTA />
+
+      {/* 10. Footer */}
       <Footer />
     </main>
   );
