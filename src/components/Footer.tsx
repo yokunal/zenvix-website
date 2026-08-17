@@ -39,7 +39,7 @@ export function Footer() {
               <li><Link href="/solutions" className="hover:text-[#FAF7F2] transition-colors">Enterprise Capabilities</Link></li>
               <li><Link href="/pricing" className="hover:text-[#FAF7F2] transition-colors">Pricing & Packages</Link></li>
               <li><Link href="/industries" className="hover:text-[#FAF7F2] transition-colors">Industry Workflows</Link></li>
-              <li><Link href="/demo" className="hover:text-[#FAF7F2] transition-colors">Interactive Demo</Link></li>
+              <li><Link href="/contact#audit" className="hover:text-[#FAF7F2] transition-colors">Free Architecture Audit</Link></li>
             </ul>
           </div>
 
