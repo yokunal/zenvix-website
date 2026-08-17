@@ -10,29 +10,31 @@
     --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
     --font-mono: "SF Mono", Monaco, Menlo, Consolas, monospace;
 
-    /* Theme: Apple Desert Titanium & Warm Amber Gold */
-    --apple-black: #080706;
-    --apple-canvas: #080706;
-    --apple-tile-1: #141210;
-    --apple-tile-2: #1C1916;
-    --apple-tile-3: #26221E;
-    --apple-card-hover: #2F2A25;
+    /* Theme: Luxury Cream & Olive Green */
+    --apple-black: #0B120E;
+    --apple-canvas: #0B120E;
+    --apple-tile-1: #111B15;
+    --apple-tile-2: #17241C;
+    --apple-tile-3: #203126;
+    --apple-card-hover: #293E31;
     
-    /* Warm Ivory & Gold Text Hierarchy */
-    --apple-text-primary: #FAF7F2;
-    --apple-text-secondary: #A89F91;
-    --apple-text-muted: #736C62;
+    /* Warm Silk Cream & Olive Sage Text Hierarchy */
+    --apple-text-primary: #FBF8EE;
+    --apple-text-secondary: #A3B0A4;
+    --apple-text-muted: #6E7E70;
     
-    /* Desert Titanium Accents */
-    --gold-primary: #E5C590;
-    --gold-light: #FDE68A;
-    --gold-amber: #F59E0B;
-    --gold-glow: rgba(229, 197, 144, 0.22);
+    /* Olive & Cream Accents */
+    --olive-primary: #84A98C;
+    --olive-light: #A7C4A0;
+    --olive-dark: #52796F;
+    --cream-primary: #F5EBE0;
+    --cream-light: #FBF8EE;
+    --olive-glow: rgba(132, 169, 140, 0.25);
     
     /* Hairlines */
-    --apple-hairline: rgba(229, 197, 144, 0.12);
-    --apple-hairline-strong: rgba(229, 197, 144, 0.28);
-    --apple-glass: rgba(20, 18, 16, 0.85);
+    --apple-hairline: rgba(163, 176, 164, 0.14);
+    --apple-hairline-strong: rgba(132, 169, 140, 0.3);
+    --apple-glass: rgba(17, 27, 21, 0.85);
   }
 
   html {
@@ -52,12 +54,12 @@
   }
 
   ::selection {
-    background-color: rgba(229, 197, 144, 0.3);
+    background-color: rgba(132, 169, 140, 0.35);
     color: #FFFFFF;
   }
 
   :focus-visible {
-    outline: 2px solid var(--gold-primary);
+    outline: 2px solid var(--olive-light);
     outline-offset: 2px;
   }
 }
@@ -111,12 +113,12 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #E5C590;
+  color: #A7C4A0;
 }
 
-/* Gold Gradient Text */
-.gradient-text-gold {
-  background: linear-gradient(135deg, #FAF7F2 0%, #E5C590 50%, #B89758 100%);
+/* Cream Gradient Text */
+.gradient-text-cream {
+  background: linear-gradient(135deg, #FBF8EE 0%, #EDE5D0 50%, #84A98C 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -134,10 +136,10 @@
   border-color: var(--apple-hairline-strong);
 }
 
-/* Desert Titanium Buttons */
+/* Cream & Olive Buttons */
 .btn-primary {
-  background: linear-gradient(135deg, #FDE68A 0%, #E5C590 50%, #C9A464 100%);
-  color: #080706;
+  background: linear-gradient(135deg, #FBF8EE 0%, #EDE5D0 50%, #D8CEB7 100%);
+  color: #0B120E;
   font-weight: 600;
   font-size: 15px;
   letter-spacing: -0.015em;
@@ -150,13 +152,13 @@
   justify-content: center;
   gap: 0.5rem;
   cursor: pointer;
-  box-shadow: 0 4px 20px rgba(229, 197, 144, 0.25);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #FFFFFF 0%, #FDE68A 50%, #E5C590 100%);
+  background: #FFFFFF;
   transform: scale(1.02);
-  box-shadow: 0 6px 28px rgba(229, 197, 144, 0.4);
+  box-shadow: 0 6px 28px rgba(251, 248, 238, 0.35);
 }
 
 .btn-primary:active {
@@ -164,15 +166,15 @@
 }
 
 .btn-secondary {
-  background-color: rgba(229, 197, 144, 0.08);
-  color: #FAF7F2;
+  background-color: rgba(132, 169, 140, 0.08);
+  color: #FBF8EE;
   font-weight: 500;
   font-size: 15px;
   letter-spacing: -0.015em;
   min-height: 44px;
   padding: 10px 22px;
   border-radius: 9999px;
-  border: 1px solid rgba(229, 197, 144, 0.18);
+  border: 1px solid rgba(132, 169, 140, 0.22);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   display: inline-flex;
   align-items: center;
@@ -183,8 +185,8 @@
 }
 
 .btn-secondary:hover {
-  background-color: rgba(229, 197, 144, 0.16);
-  border-color: rgba(229, 197, 144, 0.35);
+  background-color: rgba(132, 169, 140, 0.18);
+  border-color: rgba(167, 196, 160, 0.4);
   transform: scale(1.02);
 }
 
@@ -194,7 +196,7 @@
 
 /* Apple Link with Trailing Chevron */
 .apple-link {
-  color: #E5C590;
+  color: #A7C4A0;
   font-size: 17px;
   font-weight: 400;
   letter-spacing: -0.015em;
@@ -206,15 +208,15 @@
 
 .apple-link:hover {
   text-decoration: underline;
-  color: #FDE68A;
+  color: #FBF8EE;
 }
 
 /* Apple Navigation Bar */
 .apple-nav {
-  background: rgba(8, 7, 6, 0.85);
+  background: rgba(11, 18, 14, 0.85);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid rgba(229, 197, 144, 0.12);
+  border-bottom: 1px solid rgba(163, 176, 164, 0.12);
 }
 
 /* Marquee */
@@ -245,14 +247,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #080706;
+  background: #0B120E;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #26221E;
+  background: #203126;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3B352E;
+  background: #2D4435;
 }

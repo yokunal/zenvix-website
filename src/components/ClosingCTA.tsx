@@ -13,11 +13,11 @@ export function ClosingCTA() {
           <span>Get Started</span>
         </div>
 
-        <h2 className="heading-hero text-[#FAF7F2]">
-          Your revenue leak has a fix. <span className="block text-[#A89F91]">Let&apos;s seal it.</span>
+        <h2 className="heading-hero text-[#FBF8EE]">
+          Your revenue leak has a fix. <span className="block text-[#A7C4A0]">Let&apos;s seal it.</span>
         </h2>
 
-        <p className="text-lead max-w-xl mx-auto text-[#A89F91]">
+        <p className="text-lead max-w-xl mx-auto text-[#A3B0A4]">
           Book a free 30-minute discovery call. We will analyze your customer intake flow and deliver a custom automation roadmap.
         </p>
 
@@ -30,7 +30,7 @@ export function ClosingCTA() {
           </Link>
         </div>
 
-        <div className="pt-4 text-xs text-[#A89F91] flex items-center justify-center gap-6">
+        <div className="pt-4 text-xs text-[#A3B0A4] flex items-center justify-center gap-6">
           <span>Zero Model Retraining</span>
           <span>•</span>
           <span>No Long-Term Lock-in</span>

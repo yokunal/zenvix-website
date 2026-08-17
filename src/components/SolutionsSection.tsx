@@ -51,10 +51,10 @@ export function SolutionsSection() {
           <div className="eyebrow-tag mx-auto">
             <span>Modular Systems</span>
           </div>
-          <h2 className="heading-section text-[#FAF7F2]">
-            Engineered for <span className="text-[#A89F91]">every touchpoint.</span>
+          <h2 className="heading-section text-[#FBF8EE]">
+            Engineered for <span className="text-[#A3B0A4]">every touchpoint.</span>
           </h2>
-          <p className="text-lead text-[#A89F91]">
+          <p className="text-lead text-[#A3B0A4]">
             Deploy an individual system or connect them into a comprehensive autonomous intake pipeline.
           </p>
         </div>
@@ -67,19 +67,19 @@ export function SolutionsSection() {
               <div key={idx} className="apple-card p-8 sm:p-10 flex flex-col justify-between space-y-8">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <div className="w-11 h-11 rounded-2xl bg-[#E5C590]/15 flex items-center justify-center text-[#E5C590]">
+                    <div className="w-11 h-11 rounded-2xl bg-[#84A98C]/15 flex items-center justify-center text-[#A7C4A0]">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-xs font-medium text-[#E5C590] bg-[#E5C590]/10 px-2.5 py-1 rounded-full">
+                    <span className="text-xs font-medium text-[#A7C4A0] bg-[#84A98C]/10 px-2.5 py-1 rounded-full">
                       {mod.badge}
                     </span>
                   </div>
 
                   <div className="space-y-2">
-                    <h3 className="text-xl font-semibold text-[#FAF7F2]">
+                    <h3 className="text-xl font-semibold text-[#FBF8EE]">
                       {mod.title}
                     </h3>
-                    <p className="text-sm text-[#A89F91] leading-relaxed">
+                    <p className="text-sm text-[#A3B0A4] leading-relaxed">
                       {mod.desc}
                     </p>
                   </div>

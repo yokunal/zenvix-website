@@ -48,25 +48,25 @@ export function ProblemSection() {
           <div className="eyebrow-tag mx-auto">
             <span>Operational Leaks</span>
           </div>
-          <h2 className="heading-section text-[#FAF7F2]">
-            Where businesses <span className="text-[#A89F91]">lose revenue.</span>
+          <h2 className="heading-section text-[#FBF8EE]">
+            Where businesses <span className="text-[#A3B0A4]">lose revenue.</span>
           </h2>
-          <p className="text-lead text-[#A89F91]">
+          <p className="text-lead text-[#A3B0A4]">
             Manual friction and response delays silently drain deals. Here is how Zenvix seals them.
           </p>
         </div>
 
         {/* Segmented Selector */}
         <div className="flex justify-center">
-          <div className="inline-flex bg-[#141210] p-1 rounded-full border border-white/[0.08]">
+          <div className="inline-flex bg-[#111B15] p-1 rounded-full border border-white/[0.08]">
             {leaks.map((leak, idx) => (
               <button
                 key={idx}
                 onClick={() => setSelectedLeak(idx)}
                 className={`px-5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
                   selectedLeak === idx
-                    ? "bg-[#26221E] text-[#E5C590] shadow-sm font-semibold"
-                    : "text-[#A89F91] hover:text-[#FAF7F2]"
+                    ? "bg-[#203126] text-[#A7C4A0] shadow-sm font-semibold"
+                    : "text-[#A3B0A4] hover:text-[#FBF8EE]"
                 }`}
               >
                 {leak.title}
@@ -79,47 +79,47 @@ export function ProblemSection() {
         <div className="apple-card p-6 sm:p-10 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-b border-white/[0.08] pb-6">
             <div>
-              <span className="text-xs text-[#A89F91] uppercase tracking-wider font-semibold">
+              <span className="text-xs text-[#A3B0A4] uppercase tracking-wider font-semibold">
                 Bottleneck
               </span>
-              <h3 className="text-xl sm:text-2xl font-semibold text-[#FAF7F2] mt-1">
+              <h3 className="text-xl sm:text-2xl font-semibold text-[#FBF8EE] mt-1">
                 {current.costHeadline}
               </h3>
             </div>
 
             <div className="sm:text-right shrink-0">
-              <div className="text-3xl sm:text-4xl font-semibold text-[#E5C590]">
+              <div className="text-3xl sm:text-4xl font-semibold text-[#A7C4A0]">
                 {current.stat}
               </div>
-              <div className="text-xs text-[#A89F91]">
+              <div className="text-xs text-[#A3B0A4]">
                 {current.statLabel}
               </div>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-5 rounded-2xl bg-[#1C1916] border border-white/[0.04] space-y-2">
-              <span className="text-xs font-semibold text-[#A89F91] uppercase tracking-wider">
+            <div className="p-5 rounded-2xl bg-[#17241C] border border-white/[0.04] space-y-2">
+              <span className="text-xs font-semibold text-[#A3B0A4] uppercase tracking-wider">
                 The Manual Bottleneck
               </span>
-              <p className="text-xs sm:text-sm text-[#A89F91] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#A3B0A4] leading-relaxed">
                 {current.problem}
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#1C1916] border border-[#E5C590]/20 space-y-2">
-              <span className="text-xs font-semibold text-[#E5C590] uppercase tracking-wider">
+            <div className="p-5 rounded-2xl bg-[#17241C] border border-[#84A98C]/25 space-y-2">
+              <span className="text-xs font-semibold text-[#A7C4A0] uppercase tracking-wider">
                 The Zenvix System
               </span>
-              <p className="text-xs sm:text-sm text-[#FAF7F2] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#FBF8EE] leading-relaxed">
                 {current.solution}
               </p>
             </div>
           </div>
 
           <div className="pt-2 flex items-center justify-between">
-            <div className="text-xs text-[#A89F91] flex items-center gap-1.5">
-              <Check className="w-4 h-4 text-[#E5C590]" />
+            <div className="text-xs text-[#A3B0A4] flex items-center gap-1.5">
+              <Check className="w-4 h-4 text-[#A7C4A0]" />
               <span>Full turnkey deployment in 7–14 days</span>
             </div>
 

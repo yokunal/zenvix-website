@@ -14,35 +14,35 @@ export function Nav() {
         {/* Apple-style Brand / Logo */}
         <Link 
           href="/" 
-          className="flex items-center gap-2 text-[#FAF7F2] hover:opacity-80 transition-opacity focus:outline-none"
+          className="flex items-center gap-2 text-[#FBF8EE] hover:opacity-80 transition-opacity focus:outline-none"
           aria-label="Zenvix Home"
         >
-          <div className="w-5 h-5 rounded-md bg-[#E5C590]/20 flex items-center justify-center">
-            <Bot className="w-3.5 h-3.5 text-[#E5C590]" />
+          <div className="w-5 h-5 rounded-md bg-[#84A98C]/20 flex items-center justify-center">
+            <Bot className="w-3.5 h-3.5 text-[#A7C4A0]" />
           </div>
-          <span className="font-semibold text-sm tracking-tight text-[#FAF7F2]">
+          <span className="font-semibold text-sm tracking-tight text-[#FBF8EE]">
             Zenvix
           </span>
         </Link>
 
         {/* Apple Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-7 text-[12px] font-normal tracking-[-0.01em] text-[#A89F91]">
-          <Link href="/#solutions" className="hover:text-[#FAF7F2] transition-colors">
+        <nav className="hidden md:flex items-center gap-7 text-[12px] font-normal tracking-[-0.01em] text-[#A3B0A4]">
+          <Link href="/#solutions" className="hover:text-[#FBF8EE] transition-colors">
             AI Employee
           </Link>
-          <Link href="/#solutions" className="hover:text-[#FAF7F2] transition-colors">
+          <Link href="/#solutions" className="hover:text-[#FBF8EE] transition-colors">
             Voice AI
           </Link>
-          <Link href="/solutions" className="hover:text-[#FAF7F2] transition-colors">
+          <Link href="/solutions" className="hover:text-[#FBF8EE] transition-colors">
             Solutions
           </Link>
-          <Link href="/pricing" className="hover:text-[#FAF7F2] transition-colors">
+          <Link href="/pricing" className="hover:text-[#FBF8EE] transition-colors">
             Pricing
           </Link>
-          <Link href="/about" className="hover:text-[#FAF7F2] transition-colors">
+          <Link href="/about" className="hover:text-[#FBF8EE] transition-colors">
             About
           </Link>
-          <Link href="/contact" className="hover:text-[#FAF7F2] transition-colors">
+          <Link href="/contact" className="hover:text-[#FBF8EE] transition-colors">
             Contact
           </Link>
         </nav>
@@ -60,7 +60,7 @@ export function Nav() {
         {/* Mobile Hamburger */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-1 text-[#A89F91] hover:text-[#FAF7F2] transition-colors focus:outline-none cursor-pointer"
+          className="md:hidden p-1 text-[#A3B0A4] hover:text-[#FBF8EE] transition-colors focus:outline-none cursor-pointer"
           aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
         >
           {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -70,47 +70,47 @@ export function Nav() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 top-12 z-40 bg-[#080706]/95 backdrop-blur-2xl flex flex-col justify-between p-6 animate-in fade-in duration-200">
-          <nav className="flex flex-col gap-4 text-lg font-medium text-[#A89F91] pt-4">
+        <div className="md:hidden fixed inset-0 top-12 z-40 bg-[#0B120E]/95 backdrop-blur-2xl flex flex-col justify-between p-6 animate-in fade-in duration-200">
+          <nav className="flex flex-col gap-4 text-lg font-medium text-[#A3B0A4] pt-4">
             <Link
               href="/#solutions"
               onClick={() => setMobileMenuOpen(false)}
-              className="hover:text-[#FAF7F2] transition-colors"
+              className="hover:text-[#FBF8EE] transition-colors"
             >
               AI Employee
             </Link>
             <Link
               href="/#solutions"
               onClick={() => setMobileMenuOpen(false)}
-              className="hover:text-[#FAF7F2] transition-colors"
+              className="hover:text-[#FBF8EE] transition-colors"
             >
               Voice AI Receptionist
             </Link>
             <Link
               href="/solutions"
               onClick={() => setMobileMenuOpen(false)}
-              className="hover:text-[#FAF7F2] transition-colors"
+              className="hover:text-[#FBF8EE] transition-colors"
             >
               Solutions Catalogue
             </Link>
             <Link
               href="/pricing"
               onClick={() => setMobileMenuOpen(false)}
-              className="hover:text-[#FAF7F2] transition-colors"
+              className="hover:text-[#FBF8EE] transition-colors"
             >
               Pricing & Packages
             </Link>
             <Link
               href="/about"
               onClick={() => setMobileMenuOpen(false)}
-              className="hover:text-[#FAF7F2] transition-colors"
+              className="hover:text-[#FBF8EE] transition-colors"
             >
               About
             </Link>
             <Link
               href="/contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="hover:text-[#FAF7F2] transition-colors"
+              className="hover:text-[#FBF8EE] transition-colors"
             >
               Contact
             </Link>

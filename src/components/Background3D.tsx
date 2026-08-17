@@ -84,7 +84,24 @@ export function Background3D() {
       context.restore();
     }
 
-    // Clean, Elegant 3D Fluid Silk Waves (3 Floating Light Ribbons)
+    // 3D Point Rotation Helper
+    function rotatePoint(x: number, y: number, z: number, rx: number, ry: number, rz: number) {
+      let y1 = y * Math.cos(rx) - z * Math.sin(rx);
+      let z1 = y * Math.sin(rx) + z * Math.cos(rx);
+      let x1 = x;
+
+      let x2 = x1 * Math.cos(ry) + z1 * Math.sin(ry);
+      let z2 = -x1 * Math.sin(ry) + z1 * Math.cos(ry);
+      let y2 = y1;
+
+      let x3 = x2 * Math.cos(rz) - y2 * Math.sin(rz);
+      let y3 = x2 * Math.sin(rz) + y2 * Math.cos(rz);
+      let z3 = z2;
+
+      return { x: x3, y: y3, z: z3 };
+    }
+
+    // 1. Dual Intertwined Cream & Olive 3D Silk Ribbons
     interface Ribbon3D {
       color: string;
       glowColor: string;
@@ -99,41 +116,55 @@ export function Background3D() {
 
     const ribbons: Ribbon3D[] = [
       {
-        color: "rgba(245, 158, 11, ",
-        glowColor: "#F59E0B",
-        lineWidth: 2.5,
+        color: "rgba(132, 169, 140, ", // Luminous Olive Green
+        glowColor: "#84A98C",
+        lineWidth: 2.4,
         speed: 0.008,
-        waveAmp: 90,
-        frequency: 0.0018,
-        baseYOffset: -20,
+        waveAmp: 95,
+        frequency: 0.0016,
+        baseYOffset: -25,
         zOffset: 0,
         phase: 0,
       },
       {
-        color: "rgba(229, 197, 144, ",
-        glowColor: "#E5C590",
+        color: "rgba(251, 248, 238, ", // Warm Silk Cream
+        glowColor: "#FBF8EE",
         lineWidth: 2.0,
         speed: 0.006,
-        waveAmp: 110,
-        frequency: 0.0014,
-        baseYOffset: 40,
-        zOffset: 120,
-        phase: Math.PI * 0.5,
+        waveAmp: 115,
+        frequency: 0.0013,
+        baseYOffset: 35,
+        zOffset: 110,
+        phase: Math.PI * 0.6,
       },
       {
-        color: "rgba(253, 230, 138, ",
-        glowColor: "#FDE68A",
+        color: "rgba(167, 196, 160, ", // Matcha Mint
+        glowColor: "#A7C4A0",
         lineWidth: 1.6,
         speed: 0.01,
         waveAmp: 75,
-        frequency: 0.0022,
-        baseYOffset: -70,
-        zOffset: -80,
-        phase: Math.PI * 1.2,
+        frequency: 0.002,
+        baseYOffset: -65,
+        zOffset: -90,
+        phase: Math.PI * 1.3,
       },
     ];
 
-    // Delicate 3D Sparkling Diamond Starfield (Clean & uncluttered)
+    // 2. Elegant 3D Orbital Horizon Ring (Simple yet complex 3D geometry)
+    const haloRing = {
+      radius: 360,
+      tiltX: 0.75,
+      tiltY: 0.35,
+      tiltZ: 0.2,
+      rotSpeedX: 0.003,
+      rotSpeedY: 0.005,
+      color: "rgba(167, 196, 160, ",
+      glowColor: "#A7C4A0",
+      lineWidth: 1.5,
+      numPoints: 64,
+    };
+
+    // 3. Delicate 3D Sparkling Diamond Starfield (Cream & Olive)
     interface Star3D {
       x: number;
       y: number;
@@ -147,8 +178,8 @@ export function Background3D() {
     }
 
     const stars: Star3D[] = [];
-    const numStars = 65; // Clean, tasteful density
-    const starColors = ["#E5C590", "#F59E0B", "#FDE68A", "#FFFFFF"];
+    const numStars = 70;
+    const starColors = ["#FBF8EE", "#EDE5D0", "#A7C4A0", "#84A98C", "#FFFFFF"];
 
     for (let i = 0; i < numStars; i++) {
       stars.push({
@@ -157,7 +188,7 @@ export function Background3D() {
         z: Math.random() * 800 - 400,
         vx: (Math.random() - 0.5) * 0.15,
         vy: (Math.random() - 0.5) * 0.15,
-        baseRadius: Math.random() * 2.0 + 1.0,
+        baseRadius: Math.random() * 2.0 + 0.9,
         twinkleSpeed: Math.random() * 2.0 + 1.0,
         twinklePhase: Math.random() * Math.PI * 2,
         color: starColors[Math.floor(Math.random() * starColors.length)],
@@ -165,7 +196,7 @@ export function Background3D() {
     }
 
     let time = 0;
-    const fov = 500;
+    const fov = 520;
 
     const render = () => {
       time += 0.015;
@@ -198,14 +229,63 @@ export function Background3D() {
 
           const twinkle = (Math.sin(time * s.twinkleSpeed + s.twinklePhase) + 1) * 0.5;
           const alpha = Math.max(0.15, Math.min(0.95, (twinkle * 0.7 + 0.3) * (depth / 700)));
-          const starSize = (s.baseRadius * 3 + twinkle * 2.5) * scale;
+          const starSize = (s.baseRadius * 3.2 + twinkle * 2.5) * scale;
 
           drawDiamondStar(ctx, px, py, starSize, s.color, alpha);
         }
       });
 
       // ==========================================
-      // LAYER 2: 3D Fluid Silk Light Ribbons
+      // LAYER 2: 3D Orbital Horizon Halo Ring
+      // ==========================================
+      const rx = haloRing.tiltX + time * haloRing.rotSpeedX + mouseY * 1.1;
+      const ry = haloRing.tiltY + time * haloRing.rotSpeedY + mouseX * 1.1;
+      const rz = haloRing.tiltZ;
+
+      const ringPoints: Array<{ px: number; py: number; scale: number; alpha: number; z: number }> = [];
+
+      for (let i = 0; i <= haloRing.numPoints; i++) {
+        const angle = (i / haloRing.numPoints) * Math.PI * 2;
+        const px0 = Math.cos(angle) * haloRing.radius;
+        const py0 = Math.sin(angle) * haloRing.radius;
+        const pz0 = Math.sin(angle * 2 + time) * 18;
+
+        const p = rotatePoint(px0, py0, pz0, rx, ry, rz);
+
+        const depth = p.z + fov + 200;
+        if (depth > 20) {
+          const scale = fov / depth;
+          const px = cx + p.x * scale;
+          const py = cy + p.y * scale;
+          const alpha = Math.max(0.1, Math.min(0.65, (p.z + 300) / 500));
+          ringPoints.push({ px, py, scale, alpha, z: p.z });
+        }
+      }
+
+      if (ringPoints.length > 2) {
+        ctx.beginPath();
+        ctx.lineWidth = haloRing.lineWidth;
+        ctx.strokeStyle = `${haloRing.color}0.4)`;
+        ctx.shadowBlur = 16;
+        ctx.shadowColor = haloRing.glowColor;
+
+        ctx.moveTo(ringPoints[0].px, ringPoints[0].py);
+        for (let i = 1; i < ringPoints.length; i++) {
+          ctx.lineTo(ringPoints[i].px, ringPoints[i].py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        // Diamond sparkles along ring
+        for (let i = 0; i < ringPoints.length; i += 8) {
+          const pt = ringPoints[i];
+          drawDiamondStar(ctx, pt.px, pt.py, 8 * pt.scale, haloRing.glowColor, pt.alpha * 1.2);
+        }
+      }
+
+      // ==========================================
+      // LAYER 3: 3D Fluid Silk Light Ribbons (Cream & Olive)
       // ==========================================
       const segments = 45;
 
@@ -213,10 +293,9 @@ export function Background3D() {
         const points: Array<{ px: number; py: number; scale: number; alpha: number }> = [];
 
         for (let i = 0; i <= segments; i++) {
-          const u = (i / segments) * 2 - 1; // -1 to 1 across screen width
-          const x = u * (width * 0.7);
+          const u = (i / segments) * 2 - 1;
+          const x = u * (width * 0.72);
 
-          // Harmonic multi-frequency 3D wave equation
           const wave1 = Math.sin(time * 1.5 + x * ribbon.frequency + ribbon.phase) * ribbon.waveAmp;
           const wave2 = Math.cos(time * 0.8 + x * (ribbon.frequency * 0.6)) * (ribbon.waveAmp * 0.4);
           const y = ribbon.baseYOffset + wave1 + wave2 + (mouseY * 120);
@@ -229,16 +308,15 @@ export function Background3D() {
             const scale = fov / depth;
             const px = cx + x * scale;
             const py = cy + y * scale;
-            const alpha = Math.max(0.1, Math.min(0.85, (depth / 650)));
+            const alpha = Math.max(0.12, Math.min(0.85, (depth / 650)));
             points.push({ px, py, scale, alpha });
           }
         }
 
         if (points.length > 2) {
-          // Smooth Bezier Curve Path
           ctx.beginPath();
           ctx.lineWidth = ribbon.lineWidth;
-          ctx.strokeStyle = `${ribbon.color}0.7)`;
+          ctx.strokeStyle = `${ribbon.color}0.75)`;
           ctx.shadowBlur = 22;
           ctx.shadowColor = ribbon.glowColor;
 
@@ -251,11 +329,10 @@ export function Background3D() {
           ctx.stroke();
           ctx.shadowBlur = 0;
 
-          // Sparkling Diamond Beacons placed periodically along the fluid wave
-          for (let i = 4; i < points.length - 3; i += 7) {
+          // Sparkling Diamond Beacons along the ribbon
+          for (let i = 5; i < points.length - 4; i += 8) {
             const pt = points[i];
-            const beaconSize = 8 * pt.scale;
-            drawDiamondStar(ctx, pt.px, pt.py, beaconSize, ribbon.glowColor, pt.alpha * 1.1);
+            drawDiamondStar(ctx, pt.px, pt.py, 8.5 * pt.scale, ribbon.glowColor, pt.alpha * 1.2);
           }
         }
       });
@@ -279,12 +356,12 @@ export function Background3D() {
         className="absolute inset-0 w-full h-full opacity-90 transition-opacity duration-1000"
       />
 
-      {/* Atmospheric Stage Atmosphere & Keynote Lighting */}
+      {/* Atmospheric Cream & Olive Stage Spotlights */}
       <div 
-        className="absolute top-[18%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1100px] h-[650px] bg-gradient-to-b from-[#F59E0B]/[0.12] via-[#E5C590]/[0.06] to-transparent blur-[170px] rounded-full pointer-events-none" 
+        className="absolute top-[18%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1100px] h-[650px] bg-gradient-to-b from-[#84A98C]/[0.12] via-[#FBF8EE]/[0.05] to-transparent blur-[170px] rounded-full pointer-events-none" 
       />
       <div 
-        className="absolute top-[68%] left-1/2 -translate-x-1/2 w-[900px] h-[550px] bg-[#D97706]/[0.05] blur-[190px] rounded-full pointer-events-none" 
+        className="absolute top-[68%] left-1/2 -translate-x-1/2 w-[900px] h-[550px] bg-[#52796F]/[0.08] blur-[190px] rounded-full pointer-events-none" 
       />
     </div>
   );

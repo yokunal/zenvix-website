@@ -61,10 +61,10 @@ export function PricingSection() {
           <div className="eyebrow-tag mx-auto">
             <span>Packages & Scoping</span>
           </div>
-          <h2 className="heading-section text-[#FAF7F2]">
-            Structured systems. <span className="text-[#A89F91]">Clear scope.</span>
+          <h2 className="heading-section text-[#FBF8EE]">
+            Structured systems. <span className="text-[#A3B0A4]">Clear scope.</span>
           </h2>
-          <p className="text-lead text-[#A89F91]">
+          <p className="text-lead text-[#A3B0A4]">
             Fixed-price proposals based on required channels and integrations. No hidden fees, no long-term lock-in.
           </p>
         </div>
@@ -75,21 +75,21 @@ export function PricingSection() {
             <div
               key={pkg.id}
               className={`apple-card p-6 sm:p-8 flex flex-col justify-between space-y-6 ${
-                pkg.highlight ? "border-[#E5C590] bg-[#1C1916] shadow-[0_0_30px_rgba(229,197,144,0.15)]" : ""
+                pkg.highlight ? "border-[#84A98C] bg-[#17241C] shadow-[0_0_30px_rgba(132,169,140,0.18)]" : ""
               }`}
             >
               <div className="space-y-4">
                 <div className="space-y-1 border-b border-white/[0.08] pb-4">
-                  <h3 className="text-xl font-semibold text-[#FAF7F2]">{pkg.name}</h3>
-                  <p className="text-xs text-[#A89F91] leading-relaxed">{pkg.desc}</p>
+                  <h3 className="text-xl font-semibold text-[#FBF8EE]">{pkg.name}</h3>
+                  <p className="text-xs text-[#A3B0A4] leading-relaxed">{pkg.desc}</p>
                 </div>
 
-                <div className="text-xs font-mono text-[#E5C590] font-semibold">{pkg.timeline}</div>
+                <div className="text-xs font-mono text-[#A7C4A0] font-semibold">{pkg.timeline}</div>
 
                 <div className="space-y-2 pt-2">
                   {pkg.included.map((item, idx) => (
-                    <div key={idx} className="flex items-start gap-2.5 text-xs text-[#FAF7F2]">
-                      <Check className="w-3.5 h-3.5 text-[#E5C590] shrink-0 mt-0.5" />
+                    <div key={idx} className="flex items-start gap-2.5 text-xs text-[#FBF8EE]">
+                      <Check className="w-3.5 h-3.5 text-[#A7C4A0] shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </div>
                   ))}

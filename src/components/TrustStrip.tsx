@@ -30,10 +30,10 @@ export function TrustStrip() {
           <div className="eyebrow-tag mx-auto">
             <span>Privacy & Security</span>
           </div>
-          <h2 className="heading-section text-[#FAF7F2]">
-            Built with privacy <span className="text-[#A89F91]">at the core.</span>
+          <h2 className="heading-section text-[#FBF8EE]">
+            Built with privacy <span className="text-[#A3B0A4]">at the core.</span>
           </h2>
-          <p className="text-lead text-[#A89F91]">
+          <p className="text-lead text-[#A3B0A4]">
             Strict tenant isolation and zero-data-retention agreements protect your proprietary operations.
           </p>
         </div>
@@ -43,14 +43,14 @@ export function TrustStrip() {
             const Icon = card.icon;
             return (
               <div key={idx} className="apple-card p-6 sm:p-7 space-y-4">
-                <div className="w-10 h-10 rounded-2xl bg-[#E5C590]/15 flex items-center justify-center text-[#E5C590]">
+                <div className="w-10 h-10 rounded-2xl bg-[#84A98C]/15 flex items-center justify-center text-[#A7C4A0]">
                   <Icon className="w-4 h-4" />
                 </div>
                 <div className="space-y-1">
-                  <h3 className="text-base font-semibold text-[#FAF7F2]">
+                  <h3 className="text-base font-semibold text-[#FBF8EE]">
                     {card.title}
                   </h3>
-                  <p className="text-xs text-[#A89F91] leading-relaxed">
+                  <p className="text-xs text-[#A3B0A4] leading-relaxed">
                     {card.desc}
                   </p>
                 </div>

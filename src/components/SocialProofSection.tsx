@@ -54,28 +54,28 @@ export function SocialProofSection() {
           <div className="eyebrow-tag mx-auto">
             <span>Measured Impact</span>
           </div>
-          <h2 className="heading-section text-[#FAF7F2]">
-            What happens when inbound <span className="text-[#A89F91]">never sleeps.</span>
+          <h2 className="heading-section text-[#FBF8EE]">
+            What happens when inbound <span className="text-[#A3B0A4]">never sleeps.</span>
           </h2>
-          <p className="text-lead text-[#A89F91]">
+          <p className="text-lead text-[#A3B0A4]">
             Eliminating response latency and automating qualification creates immediate, measurable compounding growth.
           </p>
         </div>
 
         {/* 5-Step Pipeline Grid */}
         <div className="apple-card p-6 sm:p-8 space-y-6">
-          <div className="text-xs font-semibold uppercase tracking-wider text-[#A89F91]">
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#A3B0A4]">
             Autonomous Revenue Pipeline
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-5 gap-4">
             {steps.map((st, i) => (
-              <div key={i} className="p-4 rounded-xl bg-[#1C1916] border border-white/[0.04] space-y-1.5">
-                <div className="text-xs font-mono font-bold text-[#E5C590]">{st.num}</div>
-                <div className="text-sm font-semibold text-[#FAF7F2]">{st.name}</div>
-                <div className="text-xs text-[#A89F91]">{st.desc}</div>
-                <div className="pt-2 text-[11px] text-[#E5C590] font-medium flex items-center gap-1">
-                  <Check className="w-3 h-3 text-[#E5C590]" />
+              <div key={i} className="p-4 rounded-xl bg-[#17241C] border border-white/[0.04] space-y-1.5">
+                <div className="text-xs font-mono font-bold text-[#A7C4A0]">{st.num}</div>
+                <div className="text-sm font-semibold text-[#FBF8EE]">{st.name}</div>
+                <div className="text-xs text-[#A3B0A4]">{st.desc}</div>
+                <div className="pt-2 text-[11px] text-[#A7C4A0] font-medium flex items-center gap-1">
+                  <Check className="w-3 h-3 text-[#A7C4A0]" />
                   <span>{st.benefit}</span>
                 </div>
               </div>
@@ -91,29 +91,29 @@ export function SocialProofSection() {
               <div key={idx} className="apple-card p-6 sm:p-8 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <div className="w-9 h-9 rounded-full bg-[#E5C590]/15 flex items-center justify-center text-[#E5C590]">
+                    <div className="w-9 h-9 rounded-full bg-[#84A98C]/15 flex items-center justify-center text-[#A7C4A0]">
                       <Icon className="w-4 h-4" />
                     </div>
-                    <span className="text-[11px] text-[#A89F91] uppercase tracking-wider font-medium">
+                    <span className="text-[11px] text-[#A3B0A4] uppercase tracking-wider font-medium">
                       {cs.category}
                     </span>
                   </div>
 
                   <div className="space-y-1">
-                    <h3 className="text-base font-semibold text-[#FAF7F2]">
+                    <h3 className="text-base font-semibold text-[#FBF8EE]">
                       {cs.title}
                     </h3>
-                    <p className="text-xs text-[#A89F91] leading-relaxed">
+                    <p className="text-xs text-[#A3B0A4] leading-relaxed">
                       {cs.desc}
                     </p>
                   </div>
                 </div>
 
                 <div className="pt-4 border-t border-white/[0.06]">
-                  <div className="text-3xl font-semibold text-[#FAF7F2] tracking-tight">
+                  <div className="text-3xl font-semibold text-[#FBF8EE] tracking-tight">
                     {cs.metric}
                   </div>
-                  <div className="text-xs text-[#A89F91]">
+                  <div className="text-xs text-[#A3B0A4]">
                     {cs.metricLabel}
                   </div>
                 </div>
