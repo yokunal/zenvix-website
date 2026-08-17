@@ -36,14 +36,14 @@ export function Nav() {
           <Link href="/solutions" className="hover:text-[#FAF7F2] transition-colors">
             Solutions
           </Link>
-          <Link href="/#roi-calculator" className="hover:text-[#FAF7F2] transition-colors">
-            ROI Calculator
-          </Link>
           <Link href="/pricing" className="hover:text-[#FAF7F2] transition-colors">
             Pricing
           </Link>
           <Link href="/about" className="hover:text-[#FAF7F2] transition-colors">
             About
+          </Link>
+          <Link href="/contact" className="hover:text-[#FAF7F2] transition-colors">
+            Contact
           </Link>
         </nav>
 
@@ -92,13 +92,6 @@ export function Nav() {
               className="hover:text-[#FAF7F2] transition-colors"
             >
               Solutions Catalogue
-            </Link>
-            <Link
-              href="/#roi-calculator"
-              onClick={() => setMobileMenuOpen(false)}
-              className="hover:text-[#FAF7F2] transition-colors"
-            >
-              ROI Calculator
             </Link>
             <Link
               href="/pricing"

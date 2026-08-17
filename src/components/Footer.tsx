@@ -36,7 +36,7 @@ export function Footer() {
           <div className="space-y-3">
             <h4 className="text-[12px] font-semibold text-[#FAF7F2]">Explore</h4>
             <ul className="space-y-2 text-[12px]">
-              <li><Link href="/#roi-calculator" className="hover:text-[#FAF7F2] transition-colors">ROI Calculator</Link></li>
+              <li><Link href="/solutions" className="hover:text-[#FAF7F2] transition-colors">Enterprise Capabilities</Link></li>
               <li><Link href="/pricing" className="hover:text-[#FAF7F2] transition-colors">Pricing & Packages</Link></li>
               <li><Link href="/industries" className="hover:text-[#FAF7F2] transition-colors">Industry Workflows</Link></li>
               <li><Link href="/demo" className="hover:text-[#FAF7F2] transition-colors">Interactive Demo</Link></li>
