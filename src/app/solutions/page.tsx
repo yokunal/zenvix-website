@@ -16,9 +16,8 @@ import {
   Database, 
   BarChart3, 
   CheckCircle2, 
-  ArrowRight,
-  Layers,
-  ShieldCheck
+  ArrowUpRight, 
+  Layers 
 } from "lucide-react";
 
 export function SolutionsPage() {
@@ -183,22 +182,22 @@ export function SolutionsPage() {
     : solutions.filter((s) => s.category === selectedCategory);
 
   return (
-    <main className="min-h-screen bg-[#0A0A0F] text-[#F2F2F5] pt-32 sm:pt-36 selection:bg-[#C6FF3D] selection:text-[#0A0A0F]">
+    <main className="min-h-screen bg-transparent text-[#F8FAFC] pt-32 sm:pt-40 selection:bg-[#00F0FF] selection:text-[#06080F]">
       <Nav />
 
       {/* Page Hero */}
       <section className="px-4 py-12 sm:py-16 text-center">
         <div className="max-w-4xl mx-auto space-y-4">
           <div className="eyebrow-tag mx-auto">
-            <Layers className="w-3.5 h-3.5 text-[#C6FF3D]" />
+            <Layers className="w-3.5 h-3.5 text-[#00F0FF]" />
             <span>PACKAGED SOLUTIONS CATALOGUE</span>
           </div>
 
-          <h1 className="heading-section text-[#F2F2F5]">
-            Packaged Fixes for Your <span className="text-[#C6FF3D]">Customer Intake Bottlenecks</span>
+          <h1 className="heading-section text-[#F8FAFC]">
+            Packaged Fixes for Your <span className="gradient-text-cyan">Customer Intake Bottlenecks</span>
           </h1>
 
-          <p className="text-lead text-[#8E8AA0] max-w-2xl mx-auto">
+          <p className="text-lead text-[#94A3B8] max-w-2xl mx-auto">
             Deploy an à la carte solution for your biggest operational leak, or integrate modular packages into a full-funnel autonomous system.
           </p>
 
@@ -208,10 +207,10 @@ export function SolutionsPage() {
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`text-xs font-bold px-4 py-2.5 rounded-xl border transition-all cursor-pointer ${
+                className={`text-xs font-bold px-4.5 py-2.5 rounded-full border transition-all cursor-pointer ${
                   selectedCategory === cat.id
-                    ? "bg-[#C6FF3D] text-[#0A0A0F] border-[#C6FF3D] shadow-md shadow-[#C6FF3D]/10"
-                    : "bg-[#12121A] text-[#8E8AA0] border-white/[0.08] hover:text-[#F2F2F5] hover:border-white/[0.2]"
+                    ? "bg-gradient-to-r from-[#00F0FF] to-[#38BDF8] text-[#06080F] border-[#00F0FF] shadow-md shadow-[#00F0FF]/20"
+                    : "bg-[#0B0E19] text-[#94A3B8] border-white/[0.08] hover:text-white hover:border-white/[0.2]"
                 }`}
               >
                 {cat.label}
@@ -221,83 +220,86 @@ export function SolutionsPage() {
         </div>
       </section>
 
-      {/* Solutions Grid */}
+      {/* Solutions Double-Bezel Grid */}
       <section className="max-w-6xl mx-auto px-4 pb-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredSolutions.map((sol) => {
             const Icon = sol.icon;
             return (
-              <div
-                key={sol.id}
-                className="bg-[#12121A] border border-white/[0.08] hover:border-[#C6FF3D]/40 p-6 sm:p-7 rounded-2xl flex flex-col justify-between h-full space-y-6 transition-all duration-300 group hover:bg-[#161622]"
-              >
-                {/* Card Top: Icon & Category */}
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="p-3 rounded-xl bg-[#181824] border border-white/[0.08] text-[#C6FF3D] group-hover:bg-[#C6FF3D] group-hover:text-[#0A0A0F] transition-colors">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span className="text-[10px] font-mono font-bold text-[#8E8AA0] bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-full uppercase">
-                      {sol.categoryLabel}
-                    </span>
-                  </div>
-
-                  {/* Title & Mechanism */}
-                  <div className="space-y-1">
-                    <h2 className="text-base sm:text-lg font-bold text-[#F2F2F5] leading-snug">
-                      {sol.name}
-                    </h2>
-                    <span className="text-[11px] font-mono text-[#8E8AA0] font-medium block">
-                      Powered by {sol.deliveryMechanism}
-                    </span>
-                  </div>
-
-                  {/* Problem It Solves Box */}
-                  <div className="p-3 rounded-xl bg-[#181824] border border-white/[0.06] text-xs text-[#8E8AA0]">
-                    <span className="font-bold text-[#F2F2F5] block text-[10px] font-mono uppercase mb-0.5">
-                      PROBLEM IT SOLVES:
-                    </span>
-                    {sol.problem}
-                  </div>
-
-                  {/* Deliverables List */}
-                  <div className="space-y-2 pt-2 border-t border-white/[0.06]">
-                    <span className="text-[10px] font-mono uppercase text-[#8E8AA0] font-bold block">
-                      WHAT&apos;S INCLUDED:
-                    </span>
-                    {sol.deliverables.map((del, idx) => (
-                      <div key={idx} className="flex items-start gap-2 text-xs text-[#F2F2F5]/90 font-medium">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#C6FF3D] shrink-0 mt-0.5" />
-                        <span>{del}</span>
+              <div key={sol.id} className="double-bezel">
+                <div className="double-bezel-inner p-6 sm:p-7 flex flex-col justify-between h-full space-y-6">
+                  
+                  {/* Card Top: Icon & Category */}
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div className="p-3 rounded-2xl bg-[#161D31] border border-white/[0.08] text-[#00F0FF]">
+                        <Icon className="w-5 h-5" />
                       </div>
-                    ))}
+                      <span className="text-[10px] font-mono font-bold text-[#94A3B8] bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-full uppercase">
+                        {sol.categoryLabel}
+                      </span>
+                    </div>
+
+                    {/* Title & Mechanism */}
+                    <div className="space-y-1">
+                      <h2 className="text-base sm:text-lg font-bold text-[#F8FAFC] leading-snug">
+                        {sol.name}
+                      </h2>
+                      <span className="text-[11px] font-mono text-[#00F0FF] font-medium block">
+                        Powered by {sol.deliveryMechanism}
+                      </span>
+                    </div>
+
+                    {/* Problem It Solves Box */}
+                    <div className="p-3 rounded-xl bg-[#090C16] border border-white/[0.06] text-xs text-[#94A3B8]">
+                      <span className="font-bold text-[#F8FAFC] block text-[10px] font-mono uppercase mb-0.5">
+                        PROBLEM IT SOLVES:
+                      </span>
+                      {sol.problem}
+                    </div>
+
+                    {/* Deliverables List */}
+                    <div className="space-y-2 pt-2 border-t border-white/[0.06]">
+                      <span className="text-[10px] font-mono uppercase text-[#64748B] font-bold block">
+                        WHAT&apos;S INCLUDED:
+                      </span>
+                      {sol.deliverables.map((del, idx) => (
+                        <div key={idx} className="flex items-start gap-2 text-xs text-[#F8FAFC]/90 font-medium">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#00F0FF] shrink-0 mt-0.5" />
+                          <span>{del}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Ideal For */}
+                    <div className="p-2.5 rounded-xl bg-[#0B0E19] border border-white/[0.06] text-[11px] text-[#94A3B8]">
+                      <span className="font-bold text-[#F8FAFC]">Ideal For: </span>
+                      {sol.idealFor}
+                    </div>
                   </div>
 
-                  {/* Ideal For */}
-                  <div className="p-2.5 rounded-xl bg-[#181824] border border-white/[0.06] text-[11px] text-[#8E8AA0]">
-                    <span className="font-bold text-[#F2F2F5]">Ideal For: </span>
-                    {sol.idealFor}
-                  </div>
-                </div>
+                  {/* Card Bottom: Scope & CTA */}
+                  <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between gap-3">
+                    <div>
+                      <span className="text-[10px] font-mono text-[#64748B] uppercase block">
+                        Deployment
+                      </span>
+                      <span className="text-xs font-bold font-mono text-[#00F0FF]">
+                        7–14 Days Turnkey
+                      </span>
+                    </div>
 
-                {/* Card Bottom: Scope & CTA */}
-                <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between gap-3">
-                  <div>
-                    <span className="text-[10px] font-mono text-[#8E8AA0] uppercase block">
-                      Deployment
-                    </span>
-                    <span className="text-xs font-bold font-mono text-[#C6FF3D]">
-                      7–14 Days
-                    </span>
+                    <Link
+                      href={`/contact?solution=${encodeURIComponent(sol.name)}#audit`}
+                      className="btn-primary text-xs !py-2 !px-3.5 font-bold whitespace-nowrap group"
+                    >
+                      <span>Request Scope</span>
+                      <div className="w-4 h-4 rounded-full bg-[#06080F]/20 flex items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200">
+                        <ArrowUpRight className="w-2.5 h-2.5 text-[#06080F]" />
+                      </div>
+                    </Link>
                   </div>
 
-                  <Link
-                    href={`/contact?solution=${encodeURIComponent(sol.name)}#audit`}
-                    className="btn-primary text-xs !py-2.5 !px-4 font-bold whitespace-nowrap"
-                  >
-                    <span>Request Solution</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#0A0A0F]" />
-                  </Link>
                 </div>
               </div>
             );

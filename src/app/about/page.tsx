@@ -11,11 +11,12 @@ import {
   Cpu, 
   Database, 
   Server, 
-  Zap, 
   Target, 
   Phone, 
   Mail, 
-  ArrowRight
+  ArrowUpRight,
+  TrendingUp,
+  Clock
 } from "lucide-react";
 
 export default function AboutPage() {
@@ -32,7 +33,7 @@ export default function AboutPage() {
     },
     { 
       title: "Privacy-First Data Architecture", 
-      desc: "Engineered with end-to-end encryption, strict role-based permissions, and isolated tenant storage for professional operations.",
+      desc: "Engineered with 256-bit AES encryption, strict role-based permissions, and isolated tenant storage for professional operations.",
       icon: ShieldCheck
     },
     { 
@@ -44,123 +45,134 @@ export default function AboutPage() {
 
   const pillars = [
     {
-      title: "Zero Fluff, 100% Deterministic",
-      desc: "We don't build generic chatbots that hallucinate. We build tightly constrained, deterministic agentic systems with strict guardrails and measurable business outcomes.",
+      title: "Business First, Tech Second",
+      desc: "We don't build technology for the sake of novelty. If an automation won't save you hours or make you money, we will not recommend it.",
       icon: Target,
     },
     {
-      title: "Speed to Lead is Everything",
-      desc: "Research shows leads responded to within 5 minutes are 21x more likely to enter the sales cycle. We reduce your response time to under 15 seconds around the clock.",
-      icon: Zap,
+      title: "Clear, Measurable ROI",
+      desc: "Every system we deploy is measured by the hours it recovers for your team and the attributed revenue it captures from lost leads.",
+      icon: TrendingUp,
     },
     {
-      title: "Enterprise Security by Default",
-      desc: "Bank-grade 256-bit encryption in transit and at rest, role-based access control, and complete data sovereignty.",
+      title: "Rapid Turnkey Deployment",
+      desc: "We don't drag out projects for months. We identify your highest-leaking operational bottleneck and launch the solution in 7 to 14 days.",
+      icon: Clock,
+    },
+    {
+      title: "Zero Technical Headaches",
+      desc: "You run your business. We engineer, integrate, and maintain the infrastructure. You get a working autonomous system, not another tool to manage.",
       icon: ShieldCheck,
     },
   ];
 
   return (
-    <main className="min-h-screen bg-[#0A0A0F] text-[#F2F2F5] pt-32 sm:pt-36">
+    <main className="min-h-screen bg-transparent text-[#F8FAFC] pt-32 sm:pt-40 selection:bg-[#00F0FF] selection:text-[#06080F]">
       <Nav />
 
       {/* Header Section */}
       <section className="px-4 py-12 sm:py-16 text-center">
         <div className="max-w-4xl mx-auto space-y-4">
           <div className="eyebrow-tag mx-auto">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C6FF3D]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF]" />
             <span>ABOUT ZENVIX</span>
           </div>
 
-          <h1 className="heading-section text-[#F2F2F5]">
-            Engineering Practical Automation for <span className="text-[#C6FF3D]">High-Stakes Businesses</span>
+          <h1 className="heading-section text-[#F8FAFC]">
+            Engineering Practical Automation for <span className="gradient-text-cyan">High-Stakes Businesses</span>
           </h1>
 
-          <p className="text-lead text-[#8E8AA0] max-w-2xl mx-auto">
-            We build packaged intake solutions that eliminate response delays, pre-screen high-value clients, and book confirmed revenue on autopilot.
+          <p className="text-lead text-[#94A3B8] max-w-2xl mx-auto">
+            Your business is leaking revenue from missed inquiries and manual friction. We seal it with autonomous voice agents and web systems engineered around outcomes.
           </p>
         </div>
       </section>
 
-      {/* Founding Story & Mission */}
+      {/* Founding Story & Mission with Double-Bezel */}
       <section className="max-w-6xl mx-auto px-4 pb-16">
-        <div className="bg-[#12121A] p-8 sm:p-12 rounded-2xl border border-white/[0.08] shadow-2xl space-y-8">
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="double-bezel shadow-2xl">
+          <div className="double-bezel-inner p-8 sm:p-12 space-y-8">
             
-            <div className="lg:col-span-6 space-y-4">
-              <span className="text-xs font-mono text-[#8E8AA0] uppercase tracking-wider font-bold">
-                OUR STORY & MISSION
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#F2F2F5] leading-tight">
-                Built to solve the #1 reason businesses lose revenue: Response Delay.
-              </h2>
-              <p className="text-xs sm:text-sm text-[#8E8AA0] leading-relaxed">
-                Across healthcare, real estate, legal, and professional services, companies invest heavily into marketing and traffic—only to lose up to 60% of potential high-intent clients because staff are occupied, out of office, or unable to triage after hours.
-              </p>
-              <p className="text-xs sm:text-sm text-[#8E8AA0] leading-relaxed">
-                Zenvix was founded with a single engineering goal: <span className="font-semibold text-[#F2F2F5]">automate the entire customer intake lifecycle</span>—from instant sub-15s response across WhatsApp, phone, and web, to intelligent pre-screening and automated calendar booking directly into your CRM.
-              </p>
-            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+              
+              <div className="lg:col-span-6 space-y-4">
+                <span className="text-xs font-mono text-[#00F0FF] uppercase tracking-wider font-bold">
+                  OUR MISSION & PHILOSOPHY
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#F8FAFC] leading-tight">
+                  Built to eliminate revenue leaks across your entire customer intake pipeline.
+                </h2>
+                <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
+                  Across healthcare clinics, law firms, real estate agencies, and high-ticket service companies, organizations invest heavily into advertising and marketing—only to drop valuable deals because staff are busy in surgery, on court calls, or out of office after hours.
+                </p>
+                <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
+                  Zenvix engineers <span className="font-bold text-[#F8FAFC]">systems that outperform</span>: sub-15s response across Voice AI and WhatsApp, intelligent pre-qualification, and direct calendar locking synced with your CRM.
+                </p>
+              </div>
 
-            <div className="lg:col-span-6 space-y-4">
-              <span className="text-xs font-mono text-[#8E8AA0] uppercase tracking-wider font-bold">
-                OUR CORE PHILOSOPHY
-              </span>
+              <div className="lg:col-span-6 space-y-4">
+                <span className="text-xs font-mono text-[#00F0FF] uppercase tracking-wider font-bold">
+                  WHY WORK WITH US
+                </span>
 
-              <div className="space-y-3.5">
-                {pillars.map((pil, idx) => {
-                  const Icon = pil.icon;
-                  return (
-                    <div key={idx} className="p-4 rounded-xl bg-[#161622] border border-white/[0.06] space-y-1.5">
-                      <div className="flex items-center gap-2 font-bold text-xs text-[#F2F2F5]">
-                        <Icon className="w-4 h-4 text-[#C6FF3D] shrink-0" />
-                        <span>{pil.title}</span>
+                <div className="space-y-3.5">
+                  {pillars.map((pil, idx) => {
+                    const Icon = pil.icon;
+                    return (
+                      <div key={idx} className="p-4 rounded-xl bg-[#090C16] border border-white/[0.06] space-y-1.5 shadow-inner">
+                        <div className="flex items-center gap-2.5 font-bold text-xs text-[#F8FAFC]">
+                          <div className="p-1 rounded-lg bg-[#161D31] text-[#00F0FF] border border-white/[0.08]">
+                            <Icon className="w-3.5 h-3.5" />
+                          </div>
+                          <span>{pil.title}</span>
+                        </div>
+                        <p className="text-xs text-[#94A3B8] leading-relaxed pl-7">
+                          {pil.desc}
+                        </p>
                       </div>
-                      <p className="text-xs text-[#8E8AA0] leading-relaxed pl-6">
-                        {pil.desc}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-          </div>
-
-          {/* Founder & Direct Leadership Contact Strip */}
-          <div className="pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-[#C6FF3D] text-[#0A0A0F] flex items-center justify-center font-extrabold text-lg shrink-0">
-                ZX
-              </div>
-              <div>
-                <h3 className="text-sm font-bold text-[#F2F2F5]">Zenvix Solutions Desk</h3>
-                <div className="flex flex-wrap items-center gap-3 text-xs text-[#8E8AA0] mt-0.5 font-mono">
-                  <span className="flex items-center gap-1">
-                    <Phone className="w-3 h-3 text-[#C6FF3D]" />
-                    <a href="tel:8509352128" className="hover:text-[#F2F2F5]">8509352128</a>
-                    <span>/</span>
-                    <a href="tel:8906467958" className="hover:text-[#F2F2F5]">8906467958</a>
-                  </span>
-                  <span>•</span>
-                  <span className="flex items-center gap-1">
-                    <Mail className="w-3 h-3 text-[#C6FF3D]" />
-                    <a href="mailto:zenvixautomation@gmail.com" className="hover:text-[#F2F2F5]">zenvixautomation@gmail.com</a>
-                  </span>
+                    );
+                  })}
                 </div>
               </div>
+
             </div>
 
-            <Link
-              href="/contact#audit"
-              className="btn-primary text-xs !py-3 !px-5 font-bold whitespace-nowrap shrink-0"
-            >
-              <span>Book a Free Audit</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#0A0A0F]" />
-            </Link>
-          </div>
+            {/* Direct Leadership Contact Strip */}
+            <div className="pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-6">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#00F0FF] to-[#38BDF8] text-[#06080F] flex items-center justify-center font-extrabold text-lg shrink-0 shadow-md">
+                  ZX
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-[#F8FAFC]">Zenvix Solutions Desk</h3>
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-[#94A3B8] mt-0.5 font-mono">
+                    <span className="flex items-center gap-1.5">
+                      <Phone className="w-3 h-3 text-[#00F0FF]" />
+                      <a href="tel:8509352128" className="hover:text-[#F8FAFC]">8509352128</a>
+                      <span>/</span>
+                      <a href="tel:8906467958" className="hover:text-[#F8FAFC]">8906467958</a>
+                    </span>
+                    <span>•</span>
+                    <span className="flex items-center gap-1.5">
+                      <Mail className="w-3 h-3 text-[#00F0FF]" />
+                      <a href="mailto:zenvixautomation@gmail.com" className="hover:text-[#F8FAFC]">zenvixautomation@gmail.com</a>
+                    </span>
+                  </div>
+                </div>
+              </div>
 
+              <Link
+                href="/contact#audit"
+                className="btn-primary text-xs !py-3 !px-5 font-bold whitespace-nowrap shrink-0 group"
+              >
+                <span>Book Free Audit</span>
+                <div className="w-5 h-5 rounded-full bg-[#06080F]/20 flex items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200">
+                  <ArrowUpRight className="w-3 h-3 text-[#06080F]" />
+                </div>
+              </Link>
+            </div>
+
+          </div>
         </div>
       </section>
 
@@ -168,22 +180,24 @@ export default function AboutPage() {
       <section className="px-4 pb-16">
         <div className="max-w-6xl mx-auto space-y-8">
           <div className="text-center max-w-3xl mx-auto space-y-2">
-            <span className="text-xs font-mono text-[#8E8AA0] uppercase font-bold">SYSTEM ARCHITECTURE</span>
-            <h2 className="text-2xl font-bold text-[#F2F2F5]">Bank-Grade Security & Deterministic Execution</h2>
+            <span className="text-xs font-mono text-[#00F0FF] uppercase font-bold">SYSTEM ARCHITECTURE</span>
+            <h2 className="text-2xl font-bold text-[#F8FAFC]">Enterprise-Grade Security & Deterministic Execution</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {specs.map((spec, i) => {
               const Icon = spec.icon;
               return (
-                <div key={i} className="bg-[#12121A] p-6 sm:p-7 rounded-2xl border border-white/[0.08] space-y-3 shadow-md hover:border-[#C6FF3D]/30 transition-all">
-                  <div className="flex items-center gap-3">
-                    <div className="p-3 rounded-xl bg-[#181824] border border-white/[0.08] text-[#C6FF3D]">
-                      <Icon className="w-5 h-5" />
+                <div key={i} className="double-bezel">
+                  <div className="double-bezel-inner p-6 sm:p-7 space-y-3">
+                    <div className="flex items-center gap-3">
+                      <div className="p-3 rounded-xl bg-[#161D31] border border-white/[0.08] text-[#00F0FF]">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <h3 className="text-base font-bold text-[#F8FAFC]">{spec.title}</h3>
                     </div>
-                    <h3 className="text-base font-bold text-[#F2F2F5]">{spec.title}</h3>
+                    <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed pl-12">{spec.desc}</p>
                   </div>
-                  <p className="text-xs text-[#8E8AA0] leading-relaxed pl-12">{spec.desc}</p>
                 </div>
               );
             })}

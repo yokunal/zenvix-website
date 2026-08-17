@@ -6,122 +6,91 @@ import {
   PhoneCall, 
   MessageSquare, 
   Target, 
-  ArrowRight, 
-  CheckCircle2
+  Database, 
+  ChevronRight 
 } from "lucide-react";
 
 export function SolutionsSection() {
-  const solutions = [
+  const modules = [
     {
-      id: "phone-answering-triage",
-      title: "24/7 Phone Answering & Triage",
-      description: "Every call answered instantly, qualified, and routed — day or night.",
+      title: "Voice AI Receptionist",
+      badge: "< 280ms Latency",
+      desc: "Answers inbound phone calls with natural human voice. Pre-screens patients or clients, answers pricing questions, and books directly into your calendar.",
       icon: PhoneCall,
-      features: [
-        "AI voice agent, always on",
-        "Smart call routing & triage",
-        "Instant call summaries to your team",
-      ],
-      tag: "VOICE AGENT",
+      href: "/contact?solution=Voice+AI#audit",
     },
     {
-      id: "whatsapp-booking-inbox",
-      title: "WhatsApp Booking & Sales Inbox",
-      description: "Leads message you on WhatsApp and get booked automatically, no back-and-forth.",
+      title: "WhatsApp Intake Desk",
+      badge: "Meta Cloud API",
+      desc: "24/7 automated messaging on your verified business phone number. Engages leads in seconds, shares brochures, and confirms appointments.",
       icon: MessageSquare,
-      features: [
-        "Automated booking flow",
-        "Sales inbox with lead context",
-        "Human handoff when needed",
-      ],
-      tag: "MESSAGING INBOX",
+      href: "/contact?solution=WhatsApp+Booking#audit",
     },
     {
-      id: "lead-prescreening",
-      title: "Automated Lead Pre-Screening",
-      description: "Every inbound lead gets qualified before it reaches your team's calendar.",
+      title: "Lead Pre-Screening",
+      badge: "Intent Scoring",
+      desc: "Pre-qualifies claim values, budgets, and urgency so your senior team only spends time on ready-to-retain clients.",
       icon: Target,
-      features: [
-        "Custom qualification criteria",
-        "Auto-scored & tagged leads",
-        "Direct CRM sync",
-      ],
-      tag: "QUALIFICATION",
+      href: "/contact?solution=Lead+Pre-Screening#audit",
+    },
+    {
+      title: "Zero-Data-Entry CRM Sync",
+      badge: "Bidirectional",
+      desc: "Syncs leads, call summaries, and appointments into Salesforce, HubSpot, and Zoho automatically with zero human effort.",
+      icon: Database,
+      href: "/contact?solution=CRM+Sync#audit",
     },
   ];
 
   return (
-    <section id="solutions" className="py-24 sm:py-32 px-4 bg-[#0D0D14] border-y border-white/[0.08] scroll-mt-20">
-      <div className="max-w-6xl mx-auto space-y-12 sm:space-y-16">
+    <section id="solutions" className="py-24 sm:py-32 px-4 bg-transparent border-y border-white/[0.08] scroll-mt-16">
+      <div className="max-w-[1024px] mx-auto space-y-16">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="eyebrow-tag">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C6FF3D]" />
-            <span>TESTED SOLUTIONS</span>
+        <div className="text-center max-w-2xl mx-auto space-y-3">
+          <div className="eyebrow-tag mx-auto">
+            <span>Modular Systems</span>
           </div>
-          <h2 className="heading-section text-[#F2F2F5]">
-            Packaged Solutions for <span className="text-[#C6FF3D]">Common Business Problems.</span>
+          <h2 className="heading-section text-[#FAF7F2]">
+            Engineered for <span className="text-[#A89F91]">every touchpoint.</span>
           </h2>
-          <p className="text-lead text-[#8E8AA0]">
-            Battle-tested automation modules deployed directly into your operations with zero operational downtime.
+          <p className="text-lead text-[#A89F91]">
+            Deploy an individual system or connect them into a comprehensive autonomous intake pipeline.
           </p>
         </div>
 
-        {/* 3 Solutions Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {solutions.map((sol) => {
-            const Icon = sol.icon;
+        {/* 2x2 Apple Museum Tiles Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {modules.map((mod, idx) => {
+            const Icon = mod.icon;
             return (
-              <div
-                key={sol.id}
-                className="bg-[#12121A] border border-white/[0.08] hover:border-[#C6FF3D]/40 rounded-2xl p-7 flex flex-col justify-between h-full space-y-6 transition-all duration-300 group hover:bg-[#161622] hover:shadow-xl hover:shadow-[#C6FF3D]/5"
-              >
-                <div className="space-y-5">
-                  
-                  {/* Top Bar: Icon + Tag */}
+              <div key={idx} className="apple-card p-8 sm:p-10 flex flex-col justify-between space-y-8">
+                <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <div className="w-11 h-11 rounded-xl bg-[#181824] border border-white/[0.08] flex items-center justify-center text-[#C6FF3D] group-hover:bg-[#C6FF3D] group-hover:text-[#0A0A0F] group-hover:border-[#C6FF3D] transition-all">
+                    <div className="w-11 h-11 rounded-2xl bg-[#E5C590]/15 flex items-center justify-center text-[#E5C590]">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-mono font-bold text-[#8E8AA0] tracking-wider uppercase px-2.5 py-1 rounded bg-white/[0.04] border border-white/[0.06]">
-                      {sol.tag}
+                    <span className="text-xs font-medium text-[#E5C590] bg-[#E5C590]/10 px-2.5 py-1 rounded-full">
+                      {mod.badge}
                     </span>
                   </div>
 
-                  {/* Title & 1-Sentence Description */}
                   <div className="space-y-2">
-                    <h3 className="text-lg sm:text-xl font-bold text-[#F2F2F5] tracking-tight group-hover:text-white transition-colors">
-                      {sol.title}
+                    <h3 className="text-xl font-semibold text-[#FAF7F2]">
+                      {mod.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#8E8AA0] leading-relaxed">
-                      {sol.description}
+                    <p className="text-sm text-[#A89F91] leading-relaxed">
+                      {mod.desc}
                     </p>
                   </div>
-
-                  {/* Feature Bullets */}
-                  <div className="space-y-2.5 pt-2 border-t border-white/[0.06]">
-                    {sol.features.map((feature, idx) => (
-                      <div key={idx} className="flex items-start gap-2.5 text-xs text-[#F2F2F5]/90 font-medium">
-                        <CheckCircle2 className="w-4 h-4 text-[#C6FF3D] shrink-0 mt-0.5" />
-                        <span>{feature}</span>
-                      </div>
-                    ))}
-                  </div>
-
                 </div>
 
-                {/* Learn More Link */}
-                <div className="pt-4 border-t border-white/[0.06]">
-                  <Link
-                    href={`/contact?solution=${encodeURIComponent(sol.title)}#audit`}
-                    className="inline-flex items-center gap-2 text-xs font-bold text-[#C6FF3D] hover:text-[#D4FF4F] transition-colors group/link"
-                  >
-                    <span>Learn more</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />
+                <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between">
+                  <Link href={mod.href} className="apple-link text-sm">
+                    <span>Request system scope</span>
+                    <ChevronRight className="w-4 h-4" />
                   </Link>
                 </div>
-
               </div>
             );
           })}
@@ -132,5 +101,4 @@ export function SolutionsSection() {
   );
 }
 
-// Backwards compatibility alias
 export { SolutionsSection as BentoSolutions };

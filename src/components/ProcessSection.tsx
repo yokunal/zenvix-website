@@ -2,162 +2,81 @@
 
 import React from "react";
 import Link from "next/link";
-import { 
-  MessageSquare, 
-  Zap, 
-  Target, 
-  CalendarCheck, 
-  CheckCircle2, 
-  ArrowRight, 
-  Layers,
-  Clock,
-  UserCheck
-} from "lucide-react";
+import { PhoneCall, FileText, Cpu, Rocket, ChevronRight } from "lucide-react";
 
 export function ProcessSection() {
   const steps = [
     {
       num: "01",
-      title: "A Customer Reaches Out",
-      channel: "Phone • WhatsApp • Web • SMS",
-      desc: "A prospect calls your number, visits your site, or messages your WhatsApp with buying intent.",
-      outcome: "Zero missed inquiries, 24/7/365",
-      icon: MessageSquare,
+      title: "Discovery & Intake Audit",
+      desc: "30-minute call to map where inquiries and revenue are leaking.",
+      icon: PhoneCall,
     },
     {
       num: "02",
-      title: "Instant Reply in <15s",
-      channel: "Zero Waiting Queues",
-      desc: "The AI greets them naturally with precise answers to their pricing, service, and scheduling questions.",
-      outcome: "Engaged before calling competitors",
-      icon: Zap,
+      title: "Fixed Scope & Deliverables",
+      desc: "You receive guaranteed milestone deliverables and clear pricing in writing.",
+      icon: FileText,
     },
     {
       num: "03",
-      title: "Pre-Screening & Qualification",
-      channel: "Rule-Based Intake Logic",
-      desc: "Automated questions qualify the customer's budget, service requirements, and timeline.",
-      outcome: "Only qualified leads reach your team",
-      icon: Target,
+      title: "Custom Build & Testing",
+      desc: "We engineer the knowledge base, telephony routing, and CRM webhooks.",
+      icon: Cpu,
     },
     {
       num: "04",
-      title: "Direct Appointment Booking",
-      channel: "Calendar Slot Lock",
-      desc: "The customer picks an available slot and immediately receives SMS/WhatsApp confirmations.",
-      outcome: "Confirmed meeting with 0 back-and-forth",
-      icon: CalendarCheck,
-    },
-    {
-      num: "05",
-      title: "CRM Synced & Team Alerted",
-      channel: "Instant Notification",
-      desc: "Your team gets a real-time summary with the customer's background and meeting details.",
-      outcome: "You enter the call with a warm buyer",
-      icon: UserCheck,
+      title: "Turnkey Go-Live",
+      desc: "Full system deploys live in 2 weeks with continuous post-launch prompt tuning.",
+      icon: Rocket,
     },
   ];
 
   return (
-    <section id="how-it-works" className="py-24 sm:py-32 px-4 relative bg-[#0A0A0F] scroll-mt-24">
-      <div className="max-w-6xl mx-auto space-y-16 sm:space-y-20">
+    <section id="how-it-works" className="py-24 sm:py-32 px-4 relative bg-transparent scroll-mt-16">
+      <div className="max-w-[1024px] mx-auto space-y-16">
         
-        {/* Section Header (Visual Hierarchy: Loudest to subtle) */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="eyebrow-tag">
-            <Layers className="w-3.5 h-3.5 text-[#C6FF3D]" />
-            <span>HOW IT WORKS</span>
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto space-y-3">
+          <div className="eyebrow-tag mx-auto">
+            <span>Our Process</span>
           </div>
-          <h2 className="heading-section text-[#F2F2F5]">
-            From First Message to <span className="text-[#C6FF3D]">Confirmed Consultation.</span>
+          <h2 className="heading-section text-[#F5F5F7]">
+            From first call to live system. <span className="text-[#86868B]">In 2 weeks.</span>
           </h2>
-          <p className="text-lead text-[#8E8AA0]">
-            Here is the seamless journey your prospects experience when they reach out to your business after Zenvix is deployed.
+          <p className="text-lead text-[#86868B]">
+            Fixed scope. Fixed pricing. Turnkey implementation with zero technical burden on your team.
           </p>
         </div>
 
-        {/* 5-Step Process Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 relative">
+        {/* 4-Step Museum Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {steps.map((step, idx) => {
             const Icon = step.icon;
-            const isLast = idx === 4;
             return (
-              <div 
-                key={idx}
-                className={`p-5 rounded-2xl border transition-all duration-300 flex flex-col justify-between h-full space-y-4 relative group ${
-                  isLast 
-                    ? "bg-[#181824] border-[#C6FF3D]/50 shadow-lg shadow-[#C6FF3D]/5"
-                    : "bg-[#12121A] border-white/[0.08] hover:border-white/[0.2] hover:bg-[#161622]"
-                }`}
-              >
-                {/* Step Number + Icon */}
-                <div className="flex items-center justify-between">
-                  <span className="text-2xl font-extrabold font-mono text-[#625E75] group-hover:text-[#F2F2F5] transition-colors">
-                    {step.num}
-                  </span>
-                  <div className={`p-2.5 rounded-xl border ${
-                    isLast 
-                      ? "bg-[#C6FF3D] text-[#0A0A0F] border-[#C6FF3D]" 
-                      : "bg-[#181824] text-[#C6FF3D] border-white/[0.08]"
-                  } shrink-0`}>
-                    <Icon className="w-4 h-4" />
+              <div key={idx} className="apple-card p-6 sm:p-7 flex flex-col justify-between space-y-6">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-3xl font-semibold text-[#86868B]">
+                      {step.num}
+                    </span>
+                    <div className="w-8 h-8 rounded-full bg-white/[0.06] flex items-center justify-center text-[#F5F5F7]">
+                      <Icon className="w-4 h-4" />
+                    </div>
                   </div>
-                </div>
 
-                {/* Content */}
-                <div className="space-y-1.5">
-                  <h3 className="text-sm font-bold text-[#F2F2F5] leading-snug">
-                    {step.title}
-                  </h3>
-                  <div className="text-[10px] font-mono text-[#8E8AA0] font-semibold">
-                    {step.channel}
+                  <div className="space-y-1.5">
+                    <h3 className="text-base font-semibold text-[#F5F5F7]">
+                      {step.title}
+                    </h3>
+                    <p className="text-xs text-[#86868B] leading-relaxed">
+                      {step.desc}
+                    </p>
                   </div>
-                  <p className="text-xs text-[#8E8AA0] leading-relaxed pt-1">
-                    {step.desc}
-                  </p>
-                </div>
-
-                {/* Outcome Pill */}
-                <div className="pt-3 border-t border-white/[0.06] flex items-start gap-1.5 text-[11px] text-[#C6FF3D] font-medium leading-tight">
-                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                  <span>{step.outcome}</span>
                 </div>
               </div>
             );
           })}
-        </div>
-
-        {/* Deployment Timeline Strip */}
-        <div className="bg-[#12121A] p-6 sm:p-8 rounded-2xl border border-white/[0.1] shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <div className="p-3.5 rounded-xl bg-[#181824] border border-white/[0.08] text-[#C6FF3D] shrink-0">
-              <Clock className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="inline-flex items-center gap-2">
-                <span className="text-xs font-mono font-bold uppercase text-[#C6FF3D] tracking-wide">
-                  TURNKEY DEPLOYMENT
-                </span>
-                <span className="text-[10px] bg-[#C6FF3D]/10 text-[#C6FF3D] border border-[#C6FF3D]/20 font-bold px-2 py-0.5 rounded-full">
-                  Zero Disruption
-                </span>
-              </div>
-              <h4 className="text-base sm:text-lg font-bold text-[#F2F2F5] mt-0.5">
-                Full Custom System Live in 7–14 Days
-              </h4>
-              <p className="text-xs text-[#8E8AA0] max-w-xl">
-                We handle the prompt engineering, document training, calendar connections, CRM setup, and team testing end-to-end.
-              </p>
-            </div>
-          </div>
-
-          <Link
-            href="/contact#audit"
-            className="btn-primary text-xs py-3.5 px-6 whitespace-nowrap font-bold shrink-0"
-          >
-            <span>Get Your Deployment Timeline</span>
-            <ArrowRight className="w-4 h-4 text-[#0A0A0F]" />
-          </Link>
         </div>
 
       </div>

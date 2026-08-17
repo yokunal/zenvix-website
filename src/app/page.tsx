@@ -6,6 +6,7 @@ import { Hero } from "@/components/Hero";
 import { SocialProofSection } from "@/components/SocialProofSection";
 import { ProblemSection } from "@/components/ProblemSection";
 import { SolutionsSection } from "@/components/SolutionsSection";
+import { BusinessImpactROI } from "@/components/BusinessImpactROI";
 import { ProcessSection } from "@/components/ProcessSection";
 import { PricingSection } from "@/components/PricingSection";
 import { TrustStrip } from "@/components/TrustStrip";
@@ -14,35 +15,38 @@ import { Footer } from "@/components/Footer";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-[#0A0A0F] text-[#F2F2F5] selection:bg-[#C6FF3D] selection:text-[#0A0A0F]">
-      {/* 1. Sticky Navigation (Glass header, high contrast, 44px+ touch targets) */}
+    <main className="min-h-screen bg-transparent text-[#FAF7F2] selection:bg-[#E5C590]/30 selection:text-[#FFFFFF]">
+      {/* 1. Floating Detached Glass Apple Nav */}
       <Nav />
 
-      {/* 2. Hero Section (Complete self-contained pitch above the fold with proof & CTA) */}
+      {/* 2. Keynote Hero with Live Audio Console & Badges */}
       <Hero />
 
-      {/* 3. Social Proof & Measured Impact (Proof placed at point of doubt) */}
+      {/* 3. Social Proof & Measured Impact (5-Stage Pipeline + Verified Case Studies) */}
       <SocialProofSection />
 
-      {/* 4. Problem Section — Where Businesses Lose Revenue & The Fix */}
+      {/* 4. Problem Section — Where Businesses Lose Revenue & The Zenvix Fix */}
       <ProblemSection />
 
-      {/* 5. Solutions Section — Packaged Turnkey Solution Modules */}
+      {/* 5. Solutions Catalogue — Turnkey Systems in Apple Museum Grid */}
       <SolutionsSection />
 
-      {/* 6. Process & Timeline — The 5-Step Customer Journey (7–14 Day Deploy) */}
+      {/* 6. Interactive ROI & Business Impact Calculator */}
+      <BusinessImpactROI />
+
+      {/* 7. Process & 2-Week Deployment Timeline */}
       <ProcessSection />
 
-      {/* 7. Pricing & Packages — Transparent Scope with Point-of-Doubt Guarantees */}
+      {/* 8. Pricing & Packages — Structured Scope */}
       <PricingSection />
 
-      {/* 8. Trust & Security Strip — Privacy-First Data Architecture */}
+      {/* 9. Data Privacy & Security Trust Strip */}
       <TrustStrip />
 
-      {/* 9. High-Contrast Closing CTA */}
+      {/* 10. High-End Closing CTA */}
       <ClosingCTA />
 
-      {/* 10. Footer */}
+      {/* 11. Apple Global Footer */}
       <Footer />
     </main>
   );

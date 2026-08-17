@@ -2,60 +2,51 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { 
-  Calculator, 
-  TrendingUp, 
-  Clock, 
-  ArrowRight
-} from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 export function BusinessImpactROI() {
   const [monthlyLeads, setMonthlyLeads] = useState(300);
   const [staffCount, setStaffCount] = useState(4);
-  const [dealValue, setDealValue] = useState(60000); // Default ₹60,000
+  const [dealValue, setDealValue] = useState(60000);
   const [hoursPerDay, setHoursPerDay] = useState(3);
 
-  // Indian Numbering System Formatter (Lakhs / Crores via 'en-IN')
   const formatINR = (n: number) => n.toLocaleString("en-IN");
   const formatCount = (n: number) => n.toLocaleString("en-IN");
 
-  // Business Calculations
-  const hoursSavedPerMonth = Math.round(staffCount * hoursPerDay * 22 * 0.7); // 70% automated
-  const leadRecoveryRate = 0.15; // 15% boost from sub-15s response time
+  const hoursSavedPerMonth = Math.round(staffCount * hoursPerDay * 22 * 0.7);
+  const leadRecoveryRate = 0.15;
   const recoveredDeals = Math.round(monthlyLeads * leadRecoveryRate);
   const additionalMonthlyRevenue = recoveredDeals * dealValue;
   const estimatedAnnualValue = additionalMonthlyRevenue * 12;
 
   return (
-    <section id="roi-calculator" className="py-24 sm:py-28 px-4 relative bg-[#F7F8F5]">
-      <div className="max-w-7xl mx-auto space-y-12">
+    <section id="roi-calculator" className="py-24 sm:py-32 px-4 relative bg-transparent border-y border-white/[0.08] scroll-mt-16">
+      <div className="max-w-[1024px] mx-auto space-y-16">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3.5">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E5E8E2] text-[#171A17] text-xs font-mono font-semibold tracking-wide shadow-xs">
-            <Calculator className="w-3.5 h-3.5 text-[#171A17]" />
-            <span>BUSINESS ROI IMPACT CALCULATOR</span>
+        <div className="text-center max-w-2xl mx-auto space-y-3">
+          <div className="eyebrow-tag mx-auto">
+            <span>Impact Calculator</span>
           </div>
-          <h2 className="heading-section text-[#171A17]">
-            Calculate Your Business <span className="relative inline-block px-1"><span className="editorial-italic font-normal">Automation Value</span><span className="absolute bottom-1 left-0 right-0 h-2.5 bg-[#C8FF00]/60 -z-10 rounded-xs" /></span>
+          <h2 className="heading-section text-[#FAF7F2]">
+            Estimate your business <span className="text-[#A89F91]">returns.</span>
           </h2>
-          <p className="text-lead text-[#5F665F]">
-            Adjust your operational inputs to estimate how many staff hours you can recover and additional deals saved from zero-delay response time.
+          <p className="text-lead text-[#A89F91]">
+            Calculate the staff hours recovered and additional revenue captured from sub-15s response times.
           </p>
         </div>
 
-        {/* Interactive Calculator Box */}
-        <div className="b2b-card bg-white p-6 sm:p-10 border-[#E5E8E2] shadow-sm">
+        {/* Apple Pro Calculator Card */}
+        <div className="apple-card p-6 sm:p-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
-            {/* Left Column: Business Inputs */}
-            <div className="lg:col-span-7 space-y-7 font-sans">
+            {/* Sliders */}
+            <div className="lg:col-span-7 space-y-6">
               
-              {/* Slider 1: Monthly Leads */}
-              <div className="space-y-2.5 bg-[#F7F8F5] p-4 rounded-xl border border-[#EEF0EB]">
-                <div className="flex items-center justify-between text-xs font-sans">
-                  <span className="text-[#171A17] font-semibold">Monthly Inbound Inquiries / Leads</span>
-                  <span className="text-[#171A17] font-bold text-sm sm:text-base">{formatCount(monthlyLeads)} leads</span>
+              <div className="space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span className="text-[#FAF7F2]">Monthly Inbound Inquiries</span>
+                  <span className="text-[#E5C590] font-semibold">{formatCount(monthlyLeads)} leads</span>
                 </div>
                 <input
                   type="range"
@@ -64,15 +55,14 @@ export function BusinessImpactROI() {
                   step="50"
                   value={monthlyLeads}
                   onChange={(e) => setMonthlyLeads(Number(e.target.value))}
-                  className="w-full h-2 bg-[#E5E8E2] rounded-lg appearance-none cursor-pointer accent-[#171A17]"
+                  className="w-full h-1.5 bg-[#26221E] rounded-lg appearance-none cursor-pointer accent-[#F59E0B]"
                 />
               </div>
 
-              {/* Slider 2: Number of Staff Handling Leads */}
-              <div className="space-y-2.5 bg-[#F7F8F5] p-4 rounded-xl border border-[#EEF0EB]">
-                <div className="flex items-center justify-between text-xs font-sans">
-                  <span className="text-[#171A17] font-semibold">Staff Members Handling Inquiries</span>
-                  <span className="text-[#171A17] font-bold text-sm sm:text-base">{staffCount} employees</span>
+              <div className="space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span className="text-[#FAF7F2]">Staff Handling Intake & Calls</span>
+                  <span className="text-[#E5C590] font-semibold">{staffCount} people</span>
                 </div>
                 <input
                   type="range"
@@ -81,15 +71,14 @@ export function BusinessImpactROI() {
                   step="1"
                   value={staffCount}
                   onChange={(e) => setStaffCount(Number(e.target.value))}
-                  className="w-full h-2 bg-[#E5E8E2] rounded-lg appearance-none cursor-pointer accent-[#171A17]"
+                  className="w-full h-1.5 bg-[#26221E] rounded-lg appearance-none cursor-pointer accent-[#F59E0B]"
                 />
               </div>
 
-              {/* Slider 3: Average Customer / Deal Value in INR (₹) */}
-              <div className="space-y-2.5 bg-[#F7F8F5] p-4 rounded-xl border border-[#EEF0EB]">
-                <div className="flex items-center justify-between text-xs font-sans">
-                  <span className="text-[#171A17] font-semibold">Average Customer / Retainer Value (₹)</span>
-                  <span className="text-[#171A17] font-bold text-sm sm:text-base">₹{formatINR(dealValue)}</span>
+              <div className="space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span className="text-[#FAF7F2]">Average Deal / Client Value</span>
+                  <span className="text-[#E5C590] font-semibold">₹{formatINR(dealValue)}</span>
                 </div>
                 <input
                   type="range"
@@ -98,15 +87,14 @@ export function BusinessImpactROI() {
                   step="5000"
                   value={dealValue}
                   onChange={(e) => setDealValue(Number(e.target.value))}
-                  className="w-full h-2 bg-[#E5E8E2] rounded-lg appearance-none cursor-pointer accent-[#171A17]"
+                  className="w-full h-1.5 bg-[#26221E] rounded-lg appearance-none cursor-pointer accent-[#F59E0B]"
                 />
               </div>
 
-              {/* Slider 4: Hours Spent on Repetitive Tasks */}
-              <div className="space-y-2.5 bg-[#F7F8F5] p-4 rounded-xl border border-[#EEF0EB]">
-                <div className="flex items-center justify-between text-xs font-sans">
-                  <span className="text-[#171A17] font-semibold">Hours Spent Daily / Staff on Repetitive Intake</span>
-                  <span className="text-[#171A17] font-bold text-sm sm:text-base">{hoursPerDay} hours/day</span>
+              <div className="space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span className="text-[#FAF7F2]">Daily Admin Hours / Staff</span>
+                  <span className="text-[#E5C590] font-semibold">{hoursPerDay} hrs/day</span>
                 </div>
                 <input
                   type="range"
@@ -115,64 +103,49 @@ export function BusinessImpactROI() {
                   step="0.5"
                   value={hoursPerDay}
                   onChange={(e) => setHoursPerDay(Number(e.target.value))}
-                  className="w-full h-2 bg-[#E5E8E2] rounded-lg appearance-none cursor-pointer accent-[#171A17]"
+                  className="w-full h-1.5 bg-[#26221E] rounded-lg appearance-none cursor-pointer accent-[#F59E0B]"
                 />
               </div>
 
             </div>
 
-            {/* Right Column: Calculated Results */}
-            <div className="lg:col-span-5 p-6 sm:p-7 rounded-2xl bg-[#F7F8F5] border border-[#E5E8E2] space-y-6 shadow-2xs">
-              
-              <div className="flex items-center justify-between border-b border-[#EEF0EB] pb-4">
-                <span className="text-xs font-mono text-[#171A17] font-bold">PROJECTED BUSINESS IMPACT</span>
-                <span className="text-[10px] font-mono text-[#171A17] bg-white px-2.5 py-0.5 rounded-full border border-[#E5E8E2] font-semibold shadow-2xs">
-                  ESTIMATED MODEL
-                </span>
-              </div>
-
-              <div className="space-y-3.5 font-sans">
-                <div className="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#EEF0EB] shadow-2xs">
-                  <div className="flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-[#171A17]" />
-                    <span className="text-xs text-[#5F665F]">Monthly Hours Recovered</span>
-                  </div>
-                  <span className="text-sm font-bold text-[#171A17] stat-serif">{hoursSavedPerMonth} hrs/mo</span>
-                </div>
-
-                <div className="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#EEF0EB] shadow-2xs">
-                  <div className="flex items-center gap-2">
-                    <TrendingUp className="w-4 h-4 text-[#171A17]" />
-                    <span className="text-xs text-[#5F665F]">Potential Deals Saved</span>
-                  </div>
-                  <span className="text-sm font-bold text-[#171A17] stat-serif">+{formatCount(recoveredDeals)} deals/mo</span>
-                </div>
-
-                <div className="p-4 rounded-xl bg-white border-2 border-[#C8FF00] text-center space-y-1 shadow-xs">
-                  <span className="text-[11px] text-[#5F665F] uppercase tracking-wider block font-semibold font-sans">
-                    Potential Annual Revenue Growth Opportunity
+            {/* Results Display */}
+            <div className="lg:col-span-5 p-6 sm:p-8 rounded-2xl bg-[#1C1916] border border-[#E5C590]/20 space-y-6">
+              <div className="space-y-4">
+                <div>
+                  <span className="text-xs text-[#A89F91] uppercase tracking-wider block">
+                    Staff Time Recovered
                   </span>
-                  <span className="text-3xl sm:text-4xl font-bold text-[#171A17] block stat-serif tracking-tight">
+                  <span className="text-2xl font-semibold text-[#FAF7F2]">
+                    {hoursSavedPerMonth} hours / month
+                  </span>
+                </div>
+
+                <div>
+                  <span className="text-xs text-[#A89F91] uppercase tracking-wider block">
+                    Recovered Deals
+                  </span>
+                  <span className="text-2xl font-semibold text-[#FAF7F2]">
+                    +{formatCount(recoveredDeals)} deals / month
+                  </span>
+                </div>
+
+                <div className="pt-4 border-t border-white/[0.08]">
+                  <span className="text-xs text-[#A89F91] uppercase tracking-wider block">
+                    Estimated Annual Value
+                  </span>
+                  <span className="text-3xl sm:text-4xl font-semibold text-[#E5C590] tracking-tight">
                     ₹{formatINR(estimatedAnnualValue)}
                   </span>
-                  <span className="text-xs text-[#858B85] block font-sans">
-                    (~₹{formatINR(additionalMonthlyRevenue)} / month)
-                  </span>
                 </div>
               </div>
 
-              <p className="text-[10px] text-[#858B85] leading-relaxed">
-                * Note: Estimates are based on standard operational parameters and zero response-delay conversions. Actual outcomes depend on your specific business processes.
-              </p>
-
               <Link
-                href="/contact#blueprint-form"
-                className="w-full btn-primary text-center justify-center text-xs py-3.5 !rounded-xl"
+                href="/contact#audit"
+                className="w-full btn-primary text-center justify-center text-sm py-3"
               >
-                <span>Get Free Automation Report</span>
-                <ArrowRight className="w-4 h-4 text-[#111111]" />
+                Book Free Audit
               </Link>
-
             </div>
 
           </div>

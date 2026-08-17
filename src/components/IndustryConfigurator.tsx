@@ -9,10 +9,10 @@ import {
   Car, 
   GraduationCap, 
   ShoppingBag, 
-  ArrowRight,
-  Sparkles,
-  CheckCircle2,
-  Building
+  ArrowUpRight, 
+  Sparkles, 
+  CheckCircle2, 
+  Building 
 } from "lucide-react";
 
 export function IndustryConfigurator() {
@@ -31,9 +31,9 @@ export function IndustryConfigurator() {
         "Direct 2-way doctor calendar & EMR slot locking",
         "Automated SMS/WhatsApp appointment reminders & intake forms",
       ],
-      proofPoint: "+45% consultation booking rate & 35 hrs/wk saved for clinic staff",
+      proofPoint: "+48% consultation booking rate & 35 hrs/wk saved for clinic staff",
       sampleInquiry: "“Hi, I need an urgent consultation for LASIK surgery this Friday.”",
-      automatedAction: "✅ Verified insurance • Booked Friday 2:30 PM • Intake SMS dispatched",
+      automatedAction: "Verified insurance • Booked Friday 2:30 PM • Intake SMS dispatched",
     },
     {
       id: "realestate",
@@ -49,7 +49,7 @@ export function IndustryConfigurator() {
       ],
       proofPoint: "3x faster tour scheduling velocity & zero missed weekend buyers",
       sampleInquiry: "“Can I tour the 4-bedroom villa on Sunset Blvd this Saturday morning?”",
-      automatedAction: "✅ Pre-approved buyer • Saturday 11:00 AM tour confirmed • Brochure sent",
+      automatedAction: "Pre-approved buyer • Saturday 11:00 AM tour confirmed • Brochure sent",
     },
     {
       id: "legal",
@@ -65,7 +65,7 @@ export function IndustryConfigurator() {
       ],
       proofPoint: "60% increase in high-ticket partner retainers with zero intake overhead",
       sampleInquiry: "“We need a commercial litigator for a ₹2 Crore contract dispute.”",
-      automatedAction: "✅ Qualified: Senior Partner tier • Strategy call reserved • Brief synced",
+      automatedAction: "Qualified: Senior Partner tier • Strategy call reserved • Brief synced",
     },
     {
       id: "automotive",
@@ -81,7 +81,7 @@ export function IndustryConfigurator() {
       ],
       proofPoint: "+38% increase in confirmed showroom test-drive visits",
       sampleInquiry: "“Do you have the 2026 Hybrid SUV in stock for a test drive this afternoon?”",
-      automatedAction: "✅ Stock verified • 3:30 PM test-drive reserved • Sales rep notified",
+      automatedAction: "Stock verified • 3:30 PM test-drive reserved • Sales rep notified",
     },
     {
       id: "education",
@@ -97,7 +97,7 @@ export function IndustryConfigurator() {
       ],
       proofPoint: "+55% application completion rate & 60 hrs/mo saved for admissions team",
       sampleInquiry: "“What are the admission requirements for the Data Science Master program?”",
-      automatedAction: "✅ Prerequisites verified • Added to admissions CRM • Advisor session booked",
+      automatedAction: "Prerequisites verified • Added to admissions CRM • Advisor session booked",
     },
     {
       id: "ecommerce",
@@ -113,7 +113,7 @@ export function IndustryConfigurator() {
       ],
       proofPoint: "80% reduction in support ticket volume & +22% repeat buyer upsell",
       sampleInquiry: "“Where is my order #10892? Can I exchange the size?”",
-      automatedAction: "✅ Order in transit • Return label auto-generated • +15% discount sent",
+      automatedAction: "Order in transit • Return label auto-generated • +15% discount sent",
     },
   ];
 
@@ -121,20 +121,20 @@ export function IndustryConfigurator() {
   const CurrentIcon = current.icon;
 
   return (
-    <section id="industries" className="py-24 sm:py-28 px-4 relative bg-[#F7F8F5] scroll-mt-24">
-      <div className="max-w-7xl mx-auto space-y-12">
+    <section id="industries" className="py-24 sm:py-28 px-4 relative bg-transparent border-y border-white/[0.08] scroll-mt-24">
+      <div className="max-w-6xl mx-auto space-y-12">
         
-        {/* Section Header: Industries We Cover */}
-        <div className="text-center max-w-3xl mx-auto space-y-3.5">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E5E8E2] text-[#171A17] text-xs font-mono font-semibold tracking-wide shadow-xs">
-            <Building className="w-3.5 h-3.5 text-[#171A17]" />
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto space-y-4">
+          <div className="eyebrow-tag mx-auto">
+            <Building className="w-3.5 h-3.5 text-[#00F0FF]" />
             <span>INDUSTRIES WE COVER</span>
           </div>
-          <h2 className="heading-section text-[#171A17]">
-            Built for Service Businesses with <span className="relative inline-block px-1"><span className="editorial-italic font-normal">High Lead Value</span><span className="absolute bottom-1 left-0 right-0 h-2.5 bg-[#C8FF00]/60 -z-10 rounded-xs" /></span>
+          <h2 className="heading-section text-[#F8FAFC]">
+            Built for Service Businesses with <span className="gradient-text-cyan">High Lead Value</span>
           </h2>
-          <p className="text-lead text-[#5F665F]">
-            We understand the specific intake challenges in your sector and deploy packaged solutions tailored to your operational workflow.
+          <p className="text-lead text-[#94A3B8]">
+            We understand the specific intake challenges in your sector and deploy packaged solutions tailored to your exact operational workflow.
           </p>
         </div>
 
@@ -147,120 +147,124 @@ export function IndustryConfigurator() {
               <button
                 key={ind.id}
                 onClick={() => setActiveTab(ind.id)}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                   isSelected
-                    ? "bg-[#171A17] text-white shadow-sm border border-[#171A17]"
-                    : "bg-white text-[#5F665F] border border-[#E5E8E2] hover:text-[#171A17] hover:border-[#171A17]"
+                    ? "bg-gradient-to-r from-[#00F0FF] to-[#38BDF8] text-[#06080F] shadow-[0_0_20px_rgba(0,240,255,0.25)] border border-[#00F0FF]"
+                    : "bg-[#0B0E19] text-[#94A3B8] border border-white/[0.08] hover:text-white hover:border-white/[0.2]"
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 ${isSelected ? "text-[#C8FF00]" : "text-[#858B85]"}`} />
+                <Icon className={`w-3.5 h-3.5 ${isSelected ? "text-[#06080F]" : "text-[#94A3B8]"}`} />
                 <span>{ind.name}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Active Industry Deep-Dive Card */}
-        <div className="b2b-card bg-white p-6 sm:p-10 rounded-3xl border-[#E5E8E2] shadow-sm">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            
-            {/* Left Column: Problem, Solution & Deliverables */}
-            <div className="lg:col-span-7 space-y-6 text-left">
+        {/* Active Industry Deep-Dive Double-Bezel Card */}
+        <div className="double-bezel shadow-2xl">
+          <div className="double-bezel-inner p-6 sm:p-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               
-              {/* Header */}
-              <div className="space-y-2">
-                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#171A17] bg-[#F7F8F5] px-3 py-1 rounded-full border border-[#EEF0EB]">
-                  <CurrentIcon className="w-3.5 h-3.5 text-[#171A17]" />
-                  <span>{current.name} Solution Package</span>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-[#171A17]">
-                  {current.solutionName}
-                </h3>
-              </div>
-
-              {/* Problem Diagnosis Box */}
-              <div className="p-3.5 rounded-xl bg-red-50/70 border border-red-200/80 text-xs text-[#5F665F]">
-                <span className="font-bold text-red-600 block text-[10px] font-mono uppercase mb-0.5">
-                  THE SPECIFIC INDUSTRY PROBLEM:
-                </span>
-                {current.problem}
-              </div>
-
-              {/* Packaged Solution Description */}
-              <p className="text-xs sm:text-sm text-[#5F665F] leading-relaxed">
-                {current.solutionDesc}
-              </p>
-
-              {/* Deliverables Checklist */}
-              <div className="space-y-2 pt-2 border-t border-[#EEF0EB]">
-                <span className="text-[10px] font-mono uppercase text-[#858B85] font-bold block">
-                  WHAT IS INCLUDED IN THIS PACKAGE:
-                </span>
-                {current.deliverables.map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-2 text-xs text-[#171A17] font-medium">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>{item}</span>
+              {/* Left Column: Problem, Solution & Deliverables */}
+              <div className="lg:col-span-7 space-y-6 text-left">
+                
+                {/* Header */}
+                <div className="space-y-2">
+                  <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#00F0FF] bg-[#161D31] px-3.5 py-1 rounded-full border border-white/[0.08]">
+                    <CurrentIcon className="w-3.5 h-3.5 text-[#00F0FF]" />
+                    <span>{current.name} Solution Package</span>
                   </div>
-                ))}
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#F8FAFC]">
+                    {current.solutionName}
+                  </h3>
+                </div>
+
+                {/* Problem Diagnosis Box */}
+                <div className="p-3.5 rounded-xl bg-red-500/[0.08] border border-red-500/20 text-xs text-[#94A3B8]">
+                  <span className="font-bold text-red-400 block text-[10px] font-mono uppercase mb-0.5">
+                    THE SPECIFIC INDUSTRY PROBLEM:
+                  </span>
+                  {current.problem}
+                </div>
+
+                {/* Packaged Solution Description */}
+                <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
+                  {current.solutionDesc}
+                </p>
+
+                {/* Deliverables Checklist */}
+                <div className="space-y-2 pt-2 border-t border-white/[0.06]">
+                  <span className="text-[10px] font-mono uppercase text-[#64748B] font-bold block">
+                    WHAT IS INCLUDED IN THIS PACKAGE:
+                  </span>
+                  {current.deliverables.map((item, idx) => (
+                    <div key={idx} className="flex items-start gap-2 text-xs text-[#F8FAFC] font-medium">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#00F0FF] shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Real Outcome Stat */}
+                <div className="p-3.5 rounded-xl bg-[#00F0FF]/10 border border-[#00F0FF]/25 text-xs font-semibold text-[#00F0FF] flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-[#00F0FF] shrink-0" />
+                  <span>Verified Result: {current.proofPoint}</span>
+                </div>
+
+                {/* Action Button */}
+                <div className="pt-2">
+                  <Link
+                    href={`/contact?industry=${encodeURIComponent(current.name)}#audit`}
+                    className="btn-primary inline-flex items-center gap-2 text-xs font-bold group"
+                  >
+                    <span>Request {current.name} Blueprint</span>
+                    <div className="w-5 h-5 rounded-full bg-[#06080F]/20 flex items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200">
+                      <ArrowUpRight className="w-3 h-3 text-[#06080F]" />
+                    </div>
+                  </Link>
+                </div>
+
               </div>
 
-              {/* Real Outcome Stat */}
-              <div className="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200/80 text-xs font-semibold text-emerald-900 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Verified Result: {current.proofPoint}</span>
-              </div>
+              {/* Right Column: Live Interactive Example Visualizer */}
+              <div className="lg:col-span-5 bg-[#090C16] p-5 sm:p-6 rounded-2xl border border-white/[0.08] space-y-4 shadow-inner">
+                <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+                  <span className="text-xs font-mono font-bold text-[#F8FAFC] uppercase">
+                    Live Intake Demonstration
+                  </span>
+                  <span className="text-[10px] font-mono text-[#00F0FF] bg-[#00F0FF]/10 px-2.5 py-0.5 rounded-full border border-[#00F0FF]/30 font-bold">
+                    24/7 Active
+                  </span>
+                </div>
 
-              {/* Action Button */}
-              <div className="pt-2">
-                <Link
-                  href={`/contact?industry=${encodeURIComponent(current.name)}#blueprint-form`}
-                  className="btn-primary inline-flex items-center gap-2 text-xs !py-3 !px-5 !rounded-xl font-bold shadow-xs"
-                >
-                  <span>Request {current.name} Blueprint</span>
-                  <ArrowRight className="w-4 h-4 text-[#111111]" />
-                </Link>
-              </div>
+                {/* Sample Customer Message */}
+                <div className="space-y-1.5 text-left">
+                  <span className="text-[10px] font-mono text-[#64748B] uppercase">
+                    Inbound Customer Message:
+                  </span>
+                  <div className="p-3.5 rounded-xl bg-[#101524] border border-white/[0.08] text-xs text-[#F8FAFC] italic">
+                    {current.sampleInquiry}
+                  </div>
+                </div>
 
-            </div>
+                {/* Automated Response Action */}
+                <div className="space-y-1.5 text-left pt-2">
+                  <span className="text-[10px] font-mono text-[#64748B] uppercase">
+                    Automated Outcome Executed (&lt;15s):
+                  </span>
+                  <div className="p-3.5 rounded-xl bg-[#0D1F14] border border-emerald-500/30 text-xs text-emerald-300 font-medium">
+                    {current.automatedAction}
+                  </div>
+                </div>
 
-            {/* Right Column: Live Interactive Example Visualizer */}
-            <div className="lg:col-span-5 bg-[#F7F8F5] p-5 sm:p-6 rounded-2xl border border-[#E5E8E2] space-y-4 shadow-2xs">
-              <div className="flex items-center justify-between pb-3 border-b border-[#EEF0EB]">
-                <span className="text-xs font-mono font-bold text-[#171A17] uppercase">
-                  Live Intake Demonstration
-                </span>
-                <span className="text-[10px] font-mono text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-bold">
-                  24/7 Active
-                </span>
-              </div>
-
-              {/* Sample Customer Message */}
-              <div className="space-y-1.5 text-left">
-                <span className="text-[10px] font-mono text-[#858B85] uppercase">
-                  Inbound Customer Message:
-                </span>
-                <div className="p-3 rounded-xl bg-white border border-[#E5E8E2] text-xs text-[#171A17] italic shadow-2xs">
-                  {current.sampleInquiry}
+                {/* Bottom Guarantee */}
+                <div className="pt-3 border-t border-white/[0.08] text-[10px] font-mono text-[#64748B] flex items-center justify-between">
+                  <span>0 Staff Labor Required</span>
+                  <span className="text-[#00F0FF] font-bold">100% Automated</span>
                 </div>
               </div>
 
-              {/* Automated Response Action */}
-              <div className="space-y-1.5 text-left pt-2">
-                <span className="text-[10px] font-mono text-[#858B85] uppercase">
-                  Automated Outcome Executed (&lt;15s):
-                </span>
-                <div className="p-3 rounded-xl bg-[#C8FF00]/25 border border-[#A8D900] text-xs text-[#111111] font-medium shadow-2xs">
-                  {current.automatedAction}
-                </div>
-              </div>
-
-              {/* Bottom Guarantee */}
-              <div className="pt-3 border-t border-[#EEF0EB] text-[10px] font-mono text-[#858B85] flex items-center justify-between">
-                <span>0 Staff Labor Required</span>
-                <span className="text-emerald-700 font-bold">100% Automated</span>
-              </div>
             </div>
-
           </div>
         </div>
 
