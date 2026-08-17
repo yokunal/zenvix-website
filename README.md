@@ -38,8 +38,8 @@ Zenvix is an enterprise-grade autonomous customer intake platform combining **Hu
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/Ashish585581/Zenvix-web.git
-cd Zenvix-web
+git clone https://github.com/yokunal/zenvix-website.git
+cd zenvix-website
 ```
 
 ### 2. Install Dependencies
